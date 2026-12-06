@@ -246,3 +246,45 @@ first window; a second call while the first dialog is open re-enters it.
 **Fix.** `Start` hands the work to worker 1 and returns:
 `CALL WORKER(1; Current method name; {})`, with a guard (`$reentry`) so the worker's own
 call is the one that builds the window.
+
+## 19. A fresh clone: the IDE resolves the dependency, `tool4d` does not
+
+**Symptom.** Two different answers from the same clone. Opened in the 4D IDE, the project
+runs with no setup. Opened with `tool4d`, it stops at
+
+```
+PackageManager No component to fetch dependencies ()
+PackageManager Dependency 'docling-4d' cannot be found ()
+tool4d.4DRT [-10716] Object or Collection Expected. (task=-1, taskName=Main task)
+```
+
+and the shell still reports exit code `0`.
+
+**Cause.** Only the full IDE acts on `Project/Sources/dependencies.json`; `tool4d` loads
+`Components/<Name>.4dbase` beside `Project/` and nothing else. When the class is missing,
+`cs.docling.Docling.new()` yields Null, the first property access raises `[-10716]`, and the
+startup method aborts -- which `tool4d` does not turn into a non-zero status.
+
+**Where the IDE puts it.** Not in the project:
+
+```
+~/Library/Caches/4D/Dependencies/.github/miyako/docling-4d/0.1.0/
+    docling-4d.4DZ  Libraries/  Resources/  Documentation/
+```
+
+and `userPreferences.<user>/dependencies-lock.json` records the resolution --
+
+```json
+{ "github": "miyako/docling-4d", "version": "0.1.0", "loaded": true, "found": true,
+  "path": "…:Library:Caches:4D:Dependencies:.github:miyako:docling-4d:0.1.0:" }
+```
+
+-- which is the fastest way to prove a dependency resolved without opening a window.
+
+**One more first-launch step.** A clone has no data file, so 4D asks "create or select a
+data file" before the project opens. Accept the default; `Data/` is git-ignored.
+
+**Fix.** [`AGENTS.md`](../AGENTS.md) tells a headless run to stage
+`Components/docling-4d.4dbase` first, and the README says the same next to the acceptance
+command. Verified end to end: a fresh clone plus a staged component gives
+`self-test: 41 checks, 0 failure(s), 45061 ms`.

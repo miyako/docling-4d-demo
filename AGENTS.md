@@ -48,6 +48,12 @@ Expect a single line, `self-test: 41 checks, 0 failure(s), … ms`, a JSON repor
 everything passes: it has no package manager session and loads the class from
 `Components/docling-4d.4dbase` regardless. Do not treat that line as a failure.
 
+**In a clone that has never been opened in 4D, stage the component first.** The IDE resolves
+`dependencies.json` into `~/Library/Caches/4D/Dependencies/`, but `tool4d` does not read that
+file at all. Without `Components/docling-4d.4dbase` the run dies at
+`[-10716] Object or Collection Expected` -- and exits `0`, so a wrapper that trusts `$?`
+reports success. Copy the cached component, or unzip the release asset, into `Components/`.
+
 **A green acceptance run is not enough.** It runs `--dataless`, so `Storage` is never
 restored and a modal error at startup is invisible to it. Once per change to startup,
 language, or `Storage`, open the real application with a real data file:

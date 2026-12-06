@@ -50,11 +50,16 @@ Python もモデル取得もありません。エンジンはコンポーネン�
 git clone https://github.com/miyako/docling-4d-demo.git
 ```
 
-`Project/docling-4d-demo.4DProject` を 4D で開くと、依存マネージャが
+`Project/docling-4d-demo.4DProject` を 4D で開くと、まずデータファイルを作るか選ぶか
+聞かれます（既定のままで構いません）。続いて 4D が
 [`Project/Sources/dependencies.json`](Project/Sources/dependencies.json) の宣言に従って
-コンポーネントを取得します（初回のみ・ネットワークが必要）。取得できない環境では、
-展開した `docling-4d.4dbase` を `Project/` の隣の `Components/` に置いてください。
-このフォルダは 1 GB を超えるので意図的に git 管理外です。
+コンポーネントを取得し、読み込みます（初回のみ・ネットワークが必要）。取得物は
+`~/Library/Caches/4D/Dependencies/.github/miyako/docling-4d/0.1.0/` に置かれ、
+`userPreferences.<user>/dependencies-lock.json` に `loaded: true` とそのパスが残ります。
+プロジェクトの中には何も書き込まれません。
+
+取得できない環境では、展開した `docling-4d.4dbase` を `Project/` の隣の `Components/`
+に置いてください。このフォルダは 1 GB を超えるので意図的に git 管理外です。
 
 起動するとランチャーが開きます。メニューの `デモ` から各画面に移れます。
 
@@ -137,6 +142,11 @@ tool4d --dataless --skip-onstartup --startup-method=Demo_SelfTest \
 
 41 項目・約 42 秒。結果は `output/selftest.json`、終了コードは失敗件数です。
 
+`tool4d` は `dependencies.json` を見ません。4D で一度も開いていないクローンでは、
+先にコンポーネントを `Components/` に置いてください。無い場合、クラスが解決できず
+`[-10716] Object or Collection Expected` で止まります。このときの終了コードは `0`
+なので、判定は要約行で行います。
+
 ```
 self-test: 41 checks, 0 failure(s), 42559 ms
 ```
@@ -207,10 +217,16 @@ screen is a real result from the engine; nothing is mocked.
 git clone https://github.com/miyako/docling-4d-demo.git
 ```
 
-Open `Project/docling-4d-demo.4DProject`. 4D's dependency manager reads
-[`Project/Sources/dependencies.json`](Project/Sources/dependencies.json) and fetches
-`docling-4d` from its GitHub release (first launch only). If that is not available in your
-environment, unzip `docling-4d.4dbase` into `Components/` next to `Project/`; the folder is
+Open `Project/docling-4d-demo.4DProject`. 4D asks for a data file the first time (accept
+the default), then reads
+[`Project/Sources/dependencies.json`](Project/Sources/dependencies.json) and installs
+`docling-4d` from its GitHub release (first launch only). The release asset lands in
+`~/Library/Caches/4D/Dependencies/.github/miyako/docling-4d/0.1.0/` and is loaded from
+there; `userPreferences.<user>/dependencies-lock.json` records `loaded: true` and that
+path. Nothing is written into the project, so a clone stays about 4 MB.
+
+If the fetch is not possible in your environment, unzip `docling-4d.4dbase` into
+`Components/` next to `Project/` -- the manager picks that up first. The folder is
 git-ignored because a demo repository should not carry a gigabyte.
 
 The launcher opens on start; the `Demo` menu moves between the five forms.
@@ -334,7 +350,13 @@ tool4d --dataless --skip-onstartup --startup-method=Demo_SelfTest \
 ```
 
 41 checks, about 42 s, a machine-readable report in `output/selftest.json`, and an exit code
-equal to the number of failed checks. It converts every sample, walks the four output
+equal to the number of failed checks.
+
+`tool4d` does not act on `dependencies.json`; in a clone that has never been opened in 4D,
+stage the component first (`cp -R docling-4d.4dbase Components/`, or unzip the release
+asset there). Without it the classes do not resolve and the run stops at
+`[-10716] Object or Collection Expected` -- with exit code `0`, which is why the wrapper
+reads the summary line. It converts every sample, walks the four output
 formats, proves the `.dclx` cache reproduces the direct result, runs `convertBatch`,
 exercises all nine error cases through `Demo_Errors_invoke`, drives the asynchronous
 callback in a worker process, and reads a localised string in both languages.
