@@ -63,6 +63,9 @@ git clone https://github.com/miyako/docling-4d-demo.git
 1. **Capabilities** -- 読み込みだけで 225 行が埋まります。`pdf` や `docx` で絞り込むと、
    その形式の説明（`formatNotes()`）が残ります。ここに出る数字はすべて
    `capabilities()` の戻り値です。
+
+   ![機能ブラウザ](docs/images/Demo_Capabilities-ja.png)
+
 2. **Convert** -- サンプル（`report_en.pdf` など 7 種類）、出力形式、OCR・表構造・
    テキスト層のみ、`pages`、分割方式、最大トークンを選んで `Convert`。
    変換はワーカーで走るので、その間もウィンドウは操作できます。
@@ -74,7 +77,12 @@ git clone https://github.com/miyako/docling-4d-demo.git
    - 各タブ（Markdown / JSON / Chunks / Envelope）は同じ 1 回の変換結果の別の見え方です。
 3. **Queue** -- `Fill` で 4 ジョブを積みます。`queued → running → succeeded` が
    1 件ずつ進み、`Cancel` は実行中の 1 件に効きます。`convertBatch` はフォルダ一括です。
+
+   ![ジョブキュー](docs/images/Demo_Queue-ja.png)
+
 4. **Errors** -- 9 つの失敗を選んで `Run`。返るコードが期待どおりかを見ます。
+
+   ![エラー一覧](docs/images/Demo_Errors-ja.png)
 
 ### しくみ
 
@@ -129,7 +137,7 @@ tool4d --dataless --skip-onstartup --startup-method=Demo_SelfTest \
 
 41 項目・約 42 秒。結果は `output/selftest.json`、終了コードは失敗件数です。
 
-``` 
+```
 self-test: 41 checks, 0 failure(s), 42559 ms
 ```
 
