@@ -54,7 +54,7 @@ git clone https://github.com/miyako/docling-4d-demo.git
 聞かれます（既定のままで構いません）。続いて 4D が
 [`Project/Sources/dependencies.json`](Project/Sources/dependencies.json) の宣言に従って
 コンポーネントを取得し、読み込みます（初回のみ・ネットワークが必要）。取得物は
-`~/Library/Caches/4D/Dependencies/.github/miyako/docling-4d/0.1.0/` に置かれ、
+`~/Library/Caches/4D/Dependencies/.github/miyako/docling-4d/0.1.2/` に置かれ、
 `userPreferences.<user>/dependencies-lock.json` に `loaded: true` とそのパスが残ります。
 プロジェクトの中には何も書き込まれません。
 
@@ -221,7 +221,7 @@ Open `Project/docling-4d-demo.4DProject`. 4D asks for a data file the first time
 the default), then reads
 [`Project/Sources/dependencies.json`](Project/Sources/dependencies.json) and installs
 `docling-4d` from its GitHub release (first launch only). The release asset lands in
-`~/Library/Caches/4D/Dependencies/.github/miyako/docling-4d/0.1.0/` and is loaded from
+`~/Library/Caches/4D/Dependencies/.github/miyako/docling-4d/0.1.2/` and is loaded from
 there; `userPreferences.<user>/dependencies-lock.json` records `loaded: true` and that
 path. Nothing is written into the project, so a clone stays about 4 MB.
 
