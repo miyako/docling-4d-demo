@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+	<file source-language="en" target-language="en" original="docling-4d-demo" datatype="plaintext">
+		<body>
+			<trans-unit id="Window_Launcher" resname="Window_Launcher">
+				<source>docling-4d demo</source>
+				<target>docling-4d demo</target>
+			</trans-unit>
+			<trans-unit id="Window_Capabilities" resname="Window_Capabilities">
+				<source>docling-4d · capabilities</source>
+				<target>docling-4d · capabilities</target>
+			</trans-unit>
+			<trans-unit id="Window_Convert" resname="Window_Convert">
+				<source>docling-4d · convert</source>
+				<target>docling-4d · convert</target>
+			</trans-unit>
+			<trans-unit id="Window_Queue" resname="Window_Queue">
+				<source>docling-4d · queue</source>
+				<target>docling-4d · queue</target>
+			</trans-unit>
+			<trans-unit id="Window_Errors" resname="Window_Errors">
+				<source>docling-4d · errors</source>
+				<target>docling-4d · errors</target>
+			</trans-unit>
+			<trans-unit id="MenuItemDemo" resname="MenuItemDemo">
+				<source>Demo</source>
+				<target>Demo</target>
+			</trans-unit>
+			<trans-unit id="MenuItemLauncher" resname="MenuItemLauncher">
+				<source>Launcher</source>
+				<target>Launcher</target>
+			</trans-unit>
+			<trans-unit id="MenuItemVersion" resname="MenuItemVersion">
+				<source>Component version</source>
+				<target>Component version</target>
+			</trans-unit>
+			<trans-unit id="App_Title" resname="App_Title">
+				<source>docling-4d</source>
+				<target>docling-4d</target>
+			</trans-unit>
+			<trans-unit id="Launcher_Sub" resname="Launcher_Sub">
+				<source>Offline document conversion inside 4D</source>
+				<target>Offline document conversion inside 4D</target>
+			</trans-unit>
+			<trans-unit id="Launcher_Hint" resname="Launcher_Hint">
+				<source>All conversions run locally. No file leaves the machine.</source>
+				<target>All conversions run locally. No file leaves the machine.</target>
+			</trans-unit>
+			<trans-unit id="Card_Capabilities" resname="Card_Capabilities">
+				<source>Capabilities</source>
+				<target>Capabilities</target>
+			</trans-unit>
+			<trans-unit id="Card_Capabilities_Desc" resname="Card_Capabilities_Desc">
+				<source>Every common document format, plus OCR and table structure. Four outputs, read live from the engine.</source>
+				<target>Every common document format, plus OCR and table structure. Four outputs, read live from the engine.</target>
+			</trans-unit>
+			<trans-unit id="Card_Convert" resname="Card_Convert">
+				<source>Convert</source>
+				<target>Convert</target>
+			</trans-unit>
+			<trans-unit id="Card_Convert_Desc" resname="Card_Convert_Desc">
+				<source>Pick a sample, choose md / json / chunks / dclx, and read the result envelope the component returns.</source>
+				<target>Pick a sample, choose md / json / chunks / dclx, and read the result envelope the component returns.</target>
+			</trans-unit>
+			<trans-unit id="Card_Queue" resname="Card_Queue">
+				<source>Queue</source>
+				<target>Queue</target>
+			</trans-unit>
+			<trans-unit id="Card_Queue_Desc" resname="Card_Queue_Desc">
+				<source>Four jobs on one instance: FIFO scheduling, live status, cancellation, batch folder runs.</source>
+				<target>Four jobs on one instance: FIFO scheduling, live status, cancellation, batch folder runs.</target>
+			</trans-unit>
+			<trans-unit id="Card_Errors" resname="Card_Errors">
+				<source>Errors</source>
+				<target>Errors</target>
+			</trans-unit>
+			<trans-unit id="Card_Errors_Desc" resname="Card_Errors_Desc">
+				<source>Nine ways to fail that are values, not exceptions: code, message, details, raw envelope.</source>
+				<target>Nine ways to fail that are values, not exceptions: code, message, details, raw envelope.</target>
+			</trans-unit>
+			<trans-unit id="Common_Open" resname="Common_Open">
+				<source>Open</source>
+				<target>Open</target>
+			</trans-unit>
+			<trans-unit id="Common_Close" resname="Common_Close">
+				<source>Close</source>
+				<target>Close</target>
+			</trans-unit>
+			<trans-unit id="Common_Cancel" resname="Common_Cancel">
+				<source>Cancel</source>
+				<target>Cancel</target>
+			</trans-unit>
+			<trans-unit id="Caps_Title" resname="Caps_Title">
+				<source>What the engine can do</source>
+				<target>What the engine can do</target>
+			</trans-unit>
+			<trans-unit id="Caps_Formats" resname="Caps_Formats">
+				<source>Input formats</source>
+				<target>Input formats</target>
+			</trans-unit>
+			<trans-unit id="Caps_Outputs" resname="Caps_Outputs">
+				<source>Output formats</source>
+				<target>Output formats</target>
+			</trans-unit>
+			<trans-unit id="Caps_Features" resname="Caps_Features">
+				<source>Features</source>
+				<target>Features</target>
+			</trans-unit>
+			<trans-unit id="Caps_Upstream" resname="Caps_Upstream">
+				<source>Docling</source>
+				<target>Docling</target>
+			</trans-unit>
+			<trans-unit id="Caps_Filter" resname="Caps_Filter">
+				<source>Filter by name</source>
+				<target>Filter by name</target>
+			</trans-unit>
+			<trans-unit id="Caps_Excluded" resname="Caps_Excluded">
+				<source>Refused by policy</source>
+				<target>Refused by policy</target>
+			</trans-unit>
+			<trans-unit id="Caps_Resources" resname="Caps_Resources">
+				<source>Resources</source>
+				<target>Resources</target>
+			</trans-unit>
+			<trans-unit id="Caps_Open" resname="Caps_Open">
+				<source>Open a sample in Convert</source>
+				<target>Open a sample in Convert</target>
+			</trans-unit>
+			<trans-unit id="Col_Format" resname="Col_Format">
+				<source>Format</source>
+				<target>Format</target>
+			</trans-unit>
+			<trans-unit id="Col_Notes" resname="Col_Notes">
+				<source>Notes</source>
+				<target>Notes</target>
+			</trans-unit>
+			<trans-unit id="Convert_Title" resname="Convert_Title">
+				<source>Convert a document</source>
+				<target>Convert a document</target>
+			</trans-unit>
+			<trans-unit id="Convert_Sample" resname="Convert_Sample">
+				<source>Sample</source>
+				<target>Sample</target>
+			</trans-unit>
+			<trans-unit id="Convert_To" resname="Convert_To">
+				<source>Output format</source>
+				<target>Output format</target>
+			</trans-unit>
+			<trans-unit id="Convert_Reuse" resname="Convert_Reuse">
+				<source>Reuse .dclx cache</source>
+				<target>Reuse .dclx cache</target>
+			</trans-unit>
+			<trans-unit id="Convert_Ocr" resname="Convert_Ocr">
+				<source>OCR</source>
+				<target>OCR</target>
+			</trans-unit>
+			<trans-unit id="Convert_Tables" resname="Convert_Tables">
+				<source>Table structure</source>
+				<target>Table structure</target>
+			</trans-unit>
+			<trans-unit id="Convert_TextLayer" resname="Convert_TextLayer">
+				<source>Text layer only</source>
+				<target>Text layer only</target>
+			</trans-unit>
+			<trans-unit id="Convert_Pages" resname="Convert_Pages">
+				<source>Pages</source>
+				<target>Pages</target>
+			</trans-unit>
+			<trans-unit id="Convert_PagesHint" resname="Convert_PagesHint">
+				<source>1-2</source>
+				<target>1-2</target>
+			</trans-unit>
+			<trans-unit id="Convert_Chunker" resname="Convert_Chunker">
+				<source>Chunker</source>
+				<target>Chunker</target>
+			</trans-unit>
+			<trans-unit id="Convert_Tokens" resname="Convert_Tokens">
+				<source>Max tokens</source>
+				<target>Max tokens</target>
+			</trans-unit>
+			<trans-unit id="Col_Seq" resname="Col_Seq">
+				<source>#</source>
+				<target>#</target>
+			</trans-unit>
+			<trans-unit id="Col_Headings" resname="Col_Headings">
+				<source>Headings</source>
+				<target>Headings</target>
+			</trans-unit>
+			<trans-unit id="Col_Items" resname="Col_Items">
+				<source>Items</source>
+				<target>Items</target>
+			</trans-unit>
+			<trans-unit id="Col_Text" resname="Col_Text">
+				<source>Text</source>
+				<target>Text</target>
+			</trans-unit>
+			<trans-unit id="Tab_Markdown" resname="Tab_Markdown">
+				<source>Markdown</source>
+				<target>Markdown</target>
+			</trans-unit>
+			<trans-unit id="Tab_Json" resname="Tab_Json">
+				<source>JSON</source>
+				<target>JSON</target>
+			</trans-unit>
+			<trans-unit id="Tab_Chunks" resname="Tab_Chunks">
+				<source>Chunks</source>
+				<target>Chunks</target>
+			</trans-unit>
+			<trans-unit id="Tab_Envelope" resname="Tab_Envelope">
+				<source>Envelope</source>
+				<target>Envelope</target>
+			</trans-unit>
+			<trans-unit id="Queue_Title" resname="Queue_Title">
+				<source>A queue of conversions</source>
+				<target>A queue of conversions</target>
+			</trans-unit>
+			<trans-unit id="Queue_Fill" resname="Queue_Fill">
+				<source>Queue 4 jobs</source>
+				<target>Queue 4 jobs</target>
+			</trans-unit>
+			<trans-unit id="Queue_Cancel" resname="Queue_Cancel">
+				<source>Cancel selected</source>
+				<target>Cancel selected</target>
+			</trans-unit>
+			<trans-unit id="Queue_Batch" resname="Queue_Batch">
+				<source>convertBatch folder</source>
+				<target>convertBatch folder</target>
+			</trans-unit>
+			<trans-unit id="Queue_Log" resname="Queue_Log">
+				<source>Log</source>
+				<target>Log</target>
+			</trans-unit>
+			<trans-unit id="Col_Source" resname="Col_Source">
+				<source>Source</source>
+				<target>Source</target>
+			</trans-unit>
+			<trans-unit id="Col_To" resname="Col_To">
+				<source>To</source>
+				<target>To</target>
+			</trans-unit>
+			<trans-unit id="Col_Status" resname="Col_Status">
+				<source>Status</source>
+				<target>Status</target>
+			</trans-unit>
+			<trans-unit id="Col_Ms" resname="Col_Ms">
+				<source>ms</source>
+				<target>ms</target>
+			</trans-unit>
+			<trans-unit id="Col_Note" resname="Col_Note">
+				<source>Note</source>
+				<target>Note</target>
+			</trans-unit>
+			<trans-unit id="Errors_Title" resname="Errors_Title">
+				<source>Failure is a value</source>
+				<target>Failure is a value</target>
+			</trans-unit>
+			<trans-unit id="Errors_Run" resname="Errors_Run">
+				<source>Run selected case</source>
+				<target>Run selected case</target>
+			</trans-unit>
+			<trans-unit id="Col_Case" resname="Col_Case">
+				<source>Case</source>
+				<target>Case</target>
+			</trans-unit>
+			<trans-unit id="Col_Expected" resname="Col_Expected">
+				<source>Expected code</source>
+				<target>Expected code</target>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>

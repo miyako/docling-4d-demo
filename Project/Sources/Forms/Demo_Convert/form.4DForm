@@ -1,0 +1,503 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"name": "Demo_Convert",
+	"windowTitle": ":xliff:Window_Convert",
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 1140,
+	"windowMinHeight": 780,
+	"windowMaxWidth": 1140,
+	"windowMaxHeight": 780,
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"colorScheme": "light",
+	"menuBar": "Menu Bar #1",
+	"events": [
+		"onLoad",
+		"onUnload"
+	],
+	"destination": "detailScreen",
+	"pages": [
+		{
+			"objects": {
+				"pageBg": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 1140,
+					"height": 780,
+					"fill": "#FFFFFF"
+				}
+			}
+		},
+		{
+			"objects": {
+				"band": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 1140,
+					"height": 72,
+					"fill": "#102A43"
+				},
+				"bandTitle": {
+					"type": "text",
+					"left": 24,
+					"top": 16,
+					"width": 1092,
+					"height": 26,
+					"text": ":xliff:Convert_Title",
+					"fontSize": 18,
+					"stroke": "#FFFFFF",
+					"fontWeight": "bold"
+				},
+				"bandSub": {
+					"type": "input",
+					"left": 26,
+					"top": 44,
+					"width": 880,
+					"height": 18,
+					"dataSource": "Form.headline",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"fontSize": 12,
+					"stroke": "#9FB3C8",
+					"multiline": "no"
+				},
+				"lblSample": {
+					"type": "text",
+					"left": 24,
+					"top": 86,
+					"width": 300,
+					"height": 16,
+					"text": ":xliff:Convert_Sample",
+					"fontSize": 11,
+					"stroke": "#627D98"
+				},
+				"samplePicker": {
+					"type": "dropdown",
+					"left": 24,
+					"top": 110,
+					"width": 320,
+					"height": 26,
+					"dataSource": "Form.source",
+					"dataSourceTypeHint": "text",
+					"choiceList": [
+						"report_en.pdf",
+						"report_ja.pdf",
+						"scan_en.png",
+						"spec.docx",
+						"sales.xlsx",
+						"page.html",
+						"notes.md"
+					],
+					"saveAs": "value",
+					"fontSize": 12,
+					"method": "ObjectMethods/Demo_Convert_sample.4dm",
+					"events": [
+						"onDataChange"
+					]
+				},
+				"lblTo": {
+					"type": "text",
+					"left": 360,
+					"top": 86,
+					"width": 160,
+					"height": 16,
+					"text": ":xliff:Convert_To",
+					"fontSize": 11,
+					"stroke": "#627D98"
+				},
+				"toPicker": {
+					"type": "dropdown",
+					"left": 360,
+					"top": 110,
+					"width": 160,
+					"height": 26,
+					"dataSource": "Form.to",
+					"dataSourceTypeHint": "text",
+					"choiceList": [
+						"md",
+						"json",
+						"chunks",
+						"dclx"
+					],
+					"saveAs": "value",
+					"fontSize": 12,
+					"method": "ObjectMethods/Demo_Convert_to.4dm",
+					"events": [
+						"onDataChange"
+					]
+				},
+				"statusLine": {
+					"type": "input",
+					"left": 600,
+					"top": 88,
+					"width": 470,
+					"height": 16,
+					"dataSource": "Form.status",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"fontSize": 11,
+					"stroke": "#0B7285",
+					"multiline": "no",
+					"fontWeight": "bold",
+					"textAlign": "right"
+				},
+				"btnRun": {
+					"type": "button",
+					"left": 600,
+					"top": 110,
+					"width": 130,
+					"height": 26,
+					"text": ":xliff:Card_Convert",
+					"style": "regular",
+					"method": "ObjectMethods/Demo_Convert_run.4dm",
+					"events": [
+						"onClick"
+					],
+					"defaultButton": true
+				},
+				"btnCancel": {
+					"type": "button",
+					"left": 750,
+					"top": 110,
+					"width": 110,
+					"height": 26,
+					"text": ":xliff:Common_Cancel",
+					"style": "regular",
+					"method": "ObjectMethods/Demo_Convert_cancel.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"btnReuse": {
+					"type": "button",
+					"left": 880,
+					"top": 110,
+					"width": 190,
+					"height": 26,
+					"text": ":xliff:Convert_Reuse",
+					"style": "regular",
+					"method": "ObjectMethods/Demo_Convert_reuse.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"cbOcr": {
+					"type": "checkbox",
+					"left": 24,
+					"top": 151,
+					"width": 116,
+					"height": 20,
+					"text": ":xliff:Convert_Ocr",
+					"dataSource": "Form.ocr",
+					"dataSourceTypeHint": "boolean",
+					"fontSize": 12,
+					"stroke": "#334E68"
+				},
+				"cbTables": {
+					"type": "checkbox",
+					"left": 156,
+					"top": 151,
+					"width": 160,
+					"height": 20,
+					"text": ":xliff:Convert_Tables",
+					"dataSource": "Form.tables",
+					"dataSourceTypeHint": "boolean",
+					"fontSize": 12,
+					"stroke": "#334E68"
+				},
+				"cbTextLayer": {
+					"type": "checkbox",
+					"left": 332,
+					"top": 151,
+					"width": 180,
+					"height": 20,
+					"text": ":xliff:Convert_TextLayer",
+					"dataSource": "Form.textLayer",
+					"dataSourceTypeHint": "boolean",
+					"fontSize": 12,
+					"stroke": "#334E68"
+				},
+				"lblPages": {
+					"type": "text",
+					"left": 528,
+					"top": 153,
+					"width": 46,
+					"height": 16,
+					"text": ":xliff:Convert_Pages",
+					"fontSize": 11,
+					"stroke": "#627D98"
+				},
+				"inPages": {
+					"type": "input",
+					"left": 586,
+					"top": 151,
+					"width": 72,
+					"height": 20,
+					"dataSource": "Form.pages",
+					"dataSourceTypeHint": "text",
+					"borderStyle": "solid",
+					"borderRadius": 6,
+					"fill": "#FFFFFF",
+					"fontSize": 12,
+					"multiline": "no",
+					"placeholder": ":xliff:Convert_PagesHint"
+				},
+				"lblChunker": {
+					"type": "text",
+					"left": 682,
+					"top": 153,
+					"width": 54,
+					"height": 16,
+					"text": ":xliff:Convert_Chunker",
+					"fontSize": 11,
+					"stroke": "#627D98"
+				},
+				"chunkerPicker": {
+					"type": "dropdown",
+					"left": 744,
+					"top": 149,
+					"width": 130,
+					"height": 26,
+					"dataSource": "Form.chunker",
+					"dataSourceTypeHint": "text",
+					"choiceList": [
+						"hierarchical",
+						"hybrid"
+					],
+					"saveAs": "value",
+					"fontSize": 12
+				},
+				"lblTokens": {
+					"type": "text",
+					"left": 890,
+					"top": 153,
+					"width": 62,
+					"height": 16,
+					"text": ":xliff:Convert_Tokens",
+					"fontSize": 11,
+					"stroke": "#627D98"
+				},
+				"inTokens": {
+					"type": "input",
+					"left": 968,
+					"top": 151,
+					"width": 54,
+					"height": 20,
+					"dataSource": "Form.maxTokens",
+					"dataSourceTypeHint": "text",
+					"borderStyle": "solid",
+					"borderRadius": 6,
+					"fill": "#FFFFFF",
+					"fontSize": 12,
+					"multiline": "no"
+				},
+				"timingLine": {
+					"type": "input",
+					"left": 24,
+					"top": 184,
+					"width": 1092,
+					"height": 16,
+					"dataSource": "Form.timing",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"fontSize": 11,
+					"stroke": "#627D98",
+					"multiline": "no"
+				},
+				"tabOutput": {
+					"type": "tab",
+					"left": 24,
+					"top": 206,
+					"width": 1092,
+					"height": 26,
+					"labels": [
+						":xliff:Tab_Markdown",
+						":xliff:Tab_Json",
+						":xliff:Tab_Chunks",
+						":xliff:Tab_Envelope"
+					],
+					"action": "gotoPage",
+					"fontSize": 12
+				}
+			}
+		},
+		{
+			"objects": {
+				"outMarkdown": {
+					"type": "input",
+					"left": 24,
+					"top": 240,
+					"width": 1092,
+					"height": 516,
+					"dataSource": "Form.markdown",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"fontSize": 12,
+					"stroke": "#102A43",
+					"multiline": "yes",
+					"wordwrap": "automatic",
+					"scrollbarVertical": "automatic"
+				}
+			}
+		},
+		{
+			"objects": {
+				"outJson": {
+					"type": "input",
+					"left": 24,
+					"top": 240,
+					"width": 1092,
+					"height": 516,
+					"dataSource": "Form.jsonText",
+					"dataSourceTypeHint": "text",
+					"borderStyle": "solid",
+					"borderRadius": 6,
+					"fill": "#FBFCFD",
+					"fontSize": 11,
+					"multiline": "yes",
+					"wordwrap": "none",
+					"scrollbarVertical": "automatic",
+					"fontFamily": "Menlo",
+					"enterable": false,
+					"focusable": true,
+					"scrollbarHorizontal": "automatic"
+				}
+			}
+		},
+		{
+			"objects": {
+				"lbChunks": {
+					"type": "listbox",
+					"left": 24,
+					"top": 240,
+					"width": 1092,
+					"height": 300,
+					"dataSource": "Form.chunks",
+					"dataSourceTypeHint": "collection",
+					"listboxType": "collection",
+					"resizingMode": "legacy",
+					"selectionMode": "single",
+					"scrollbarVertical": "automatic",
+					"columns": [
+						{
+							"name": "chunkN",
+							"dataSource": "This.n",
+							"width": 44,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"header": {
+								"name": "chunkNHeader",
+								"text": ":xliff:Col_Seq",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "chunkHead",
+							"dataSource": "This.headings",
+							"width": 300,
+							"minWidth": 180,
+							"truncateMode": "none",
+							"header": {
+								"name": "chunkHeadHeader",
+								"text": ":xliff:Col_Headings",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "chunkItems",
+							"dataSource": "This.items",
+							"width": 140,
+							"minWidth": 90,
+							"truncateMode": "none",
+							"header": {
+								"name": "chunkItemsHeader",
+								"text": ":xliff:Col_Items",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "chunkText",
+							"dataSource": "This.text",
+							"width": 593,
+							"minWidth": 320,
+							"truncateMode": "none",
+							"header": {
+								"name": "chunkTextHeader",
+								"text": ":xliff:Col_Text",
+								"truncateMode": "none"
+							}
+						}
+					],
+					"fontSize": 12,
+					"stroke": "#334E68",
+					"fill": "#FFFFFF",
+					"method": "ObjectMethods/Demo_Convert_chunk.4dm",
+					"events": [
+						"onSelectionChange"
+					]
+				},
+				"chunkPreview": {
+					"type": "input",
+					"left": 24,
+					"top": 548,
+					"width": 1092,
+					"height": 208,
+					"dataSource": "Form.chunkText",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"fontSize": 12,
+					"stroke": "#102A43",
+					"multiline": "yes",
+					"wordwrap": "automatic",
+					"scrollbarVertical": "automatic"
+				}
+			}
+		},
+		{
+			"objects": {
+				"outEnvelope": {
+					"type": "input",
+					"left": 24,
+					"top": 240,
+					"width": 1092,
+					"height": 516,
+					"dataSource": "Form.envelope",
+					"dataSourceTypeHint": "text",
+					"borderStyle": "solid",
+					"borderRadius": 6,
+					"fill": "#FBFCFD",
+					"fontSize": 11,
+					"multiline": "yes",
+					"wordwrap": "none",
+					"scrollbarVertical": "automatic",
+					"fontFamily": "Menlo",
+					"enterable": false,
+					"focusable": true,
+					"scrollbarHorizontal": "automatic"
+				}
+			}
+		}
+	],
+	"method": "method.4dm"
+}

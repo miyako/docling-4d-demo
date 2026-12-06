@@ -1,0 +1,256 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"name": "Demo_Queue",
+	"windowTitle": ":xliff:Window_Queue",
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 1120,
+	"windowMinHeight": 700,
+	"windowMaxWidth": 1120,
+	"windowMaxHeight": 700,
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"colorScheme": "light",
+	"menuBar": "Menu Bar #1",
+	"events": [
+		"onLoad",
+		"onUnload"
+	],
+	"destination": "detailScreen",
+	"pages": [
+		{
+			"objects": {
+				"pageBg": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 1120,
+					"height": 700,
+					"fill": "#FFFFFF"
+				}
+			}
+		},
+		{
+			"objects": {
+				"band": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 1120,
+					"height": 72,
+					"fill": "#102A43"
+				},
+				"bandTitle": {
+					"type": "text",
+					"left": 24,
+					"top": 16,
+					"width": 1072,
+					"height": 26,
+					"text": ":xliff:Queue_Title",
+					"fontSize": 18,
+					"stroke": "#FFFFFF",
+					"fontWeight": "bold"
+				},
+				"bandSub": {
+					"type": "input",
+					"left": 26,
+					"top": 44,
+					"width": 860,
+					"height": 18,
+					"dataSource": "Form.headline",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"fontSize": 12,
+					"stroke": "#9FB3C8",
+					"multiline": "no"
+				},
+				"btnFill": {
+					"type": "button",
+					"left": 24,
+					"top": 88,
+					"width": 180,
+					"height": 26,
+					"text": ":xliff:Queue_Fill",
+					"style": "regular",
+					"method": "ObjectMethods/Demo_Queue_fill.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"btnCancel": {
+					"type": "button",
+					"left": 220,
+					"top": 88,
+					"width": 164,
+					"height": 26,
+					"text": ":xliff:Queue_Cancel",
+					"style": "regular",
+					"method": "ObjectMethods/Demo_Queue_cancel.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"btnBatch": {
+					"type": "button",
+					"left": 400,
+					"top": 88,
+					"width": 196,
+					"height": 26,
+					"text": ":xliff:Queue_Batch",
+					"style": "regular",
+					"method": "ObjectMethods/Demo_Queue_batch.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"statusLine": {
+					"type": "input",
+					"left": 616,
+					"top": 92,
+					"width": 480,
+					"height": 18,
+					"dataSource": "Form.status",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"fontSize": 11,
+					"stroke": "#0B7285",
+					"multiline": "no",
+					"fontWeight": "bold"
+				},
+				"lbQueue": {
+					"type": "listbox",
+					"left": 24,
+					"top": 124,
+					"width": 1072,
+					"height": 420,
+					"dataSource": "Form.jobs",
+					"dataSourceTypeHint": "collection",
+					"listboxType": "collection",
+					"resizingMode": "legacy",
+					"selectionMode": "single",
+					"scrollbarVertical": "automatic",
+					"columns": [
+						{
+							"name": "qSeq",
+							"dataSource": "This.seq",
+							"width": 44,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"header": {
+								"name": "qSeqHeader",
+								"text": ":xliff:Col_Seq",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "qSource",
+							"dataSource": "This.source",
+							"width": 210,
+							"minWidth": 160,
+							"truncateMode": "none",
+							"header": {
+								"name": "qSourceHeader",
+								"text": ":xliff:Col_Source",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "qTo",
+							"dataSource": "This.to",
+							"width": 80,
+							"minWidth": 60,
+							"truncateMode": "none",
+							"header": {
+								"name": "qToHeader",
+								"text": ":xliff:Col_To",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "qStatus",
+							"dataSource": "This.status",
+							"width": 110,
+							"minWidth": 90,
+							"truncateMode": "none",
+							"header": {
+								"name": "qStatusHeader",
+								"text": ":xliff:Col_Status",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "qMs",
+							"dataSource": "This.ms",
+							"width": 80,
+							"minWidth": 60,
+							"truncateMode": "none",
+							"header": {
+								"name": "qMsHeader",
+								"text": ":xliff:Col_Ms",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "qNote",
+							"dataSource": "This.note",
+							"width": 533,
+							"minWidth": 300,
+							"truncateMode": "none",
+							"header": {
+								"name": "qNoteHeader",
+								"text": ":xliff:Col_Note",
+								"truncateMode": "none"
+							}
+						}
+					],
+					"fontSize": 12,
+					"stroke": "#334E68",
+					"fill": "#FFFFFF",
+					"method": "ObjectMethods/Demo_Queue_select.4dm",
+					"events": [
+						"onSelectionChange"
+					],
+					"currentItemSource": "Form.currentJob"
+				},
+				"lblLog": {
+					"type": "text",
+					"left": 24,
+					"top": 556,
+					"width": 200,
+					"height": 16,
+					"text": ":xliff:Queue_Log",
+					"fontSize": 11,
+					"stroke": "#627D98"
+				},
+				"inLog": {
+					"type": "input",
+					"left": 24,
+					"top": 576,
+					"width": 1072,
+					"height": 96,
+					"dataSource": "Form.log",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"fontSize": 11,
+					"stroke": "#334E68",
+					"multiline": "yes",
+					"wordwrap": "automatic",
+					"scrollbarVertical": "automatic"
+				}
+			}
+		}
+	],
+	"method": "method.4dm"
+}

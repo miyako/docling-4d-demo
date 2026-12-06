@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Docling offline</title></head>
+<body>
+<h1>Docling runs offline</h1>
+<p>The engine, the ONNX models, the tokenizer and the fonts ship inside the
+component. Nothing is downloaded when a document is converted.</p>
+<h2>What the adapter clears</h2>
+<ul>
+  <li>inherited <code>DOCLING_*</code> and <code>ORT_*</code> variables</li>
+  <li>ONNX Runtime telemetry</li>
+</ul>
+<h2>Reported limits</h2>
+<table>
+  <tr><th>Item</th><th>Value</th></tr>
+  <tr><td>Protocol</td><td>v1</td></tr>
+  <tr><td>Engine</td><td>docling.rs 2.94.2</td></tr>
+  <tr><td>Models</td><td>923 MB, 71 files</td></tr>
+</table>
+</body></html>

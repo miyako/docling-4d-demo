@@ -1,0 +1,296 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"name": "Demo_Launcher",
+	"windowTitle": ":xliff:Window_Launcher",
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 800,
+	"windowMinHeight": 528,
+	"windowMaxWidth": 800,
+	"windowMaxHeight": 528,
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"colorScheme": "light",
+	"menuBar": "Menu Bar #1",
+	"events": [
+		"onLoad",
+		"onUnload"
+	],
+	"destination": "detailScreen",
+	"pages": [
+		{
+			"objects": {
+				"pageBg": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 800,
+					"height": 528,
+					"fill": "#FFFFFF"
+				}
+			}
+		},
+		{
+			"objects": {
+				"band": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 800,
+					"height": 112,
+					"fill": "#102A43"
+				},
+				"bandTitle": {
+					"type": "text",
+					"left": 32,
+					"top": 28,
+					"width": 460,
+					"height": 34,
+					"text": ":xliff:App_Title",
+					"fontSize": 26,
+					"stroke": "#FFFFFF",
+					"fontWeight": "bold"
+				},
+				"bandSub": {
+					"type": "text",
+					"left": 34,
+					"top": 66,
+					"width": 470,
+					"height": 18,
+					"text": ":xliff:Launcher_Sub",
+					"fontSize": 13,
+					"stroke": "#9FB3C8"
+				},
+				"langPicker": {
+					"type": "dropdown",
+					"left": 664,
+					"top": 34,
+					"width": 104,
+					"height": 26,
+					"dataSource": "Form.lang",
+					"dataSourceTypeHint": "integer",
+					"choiceList": [
+						"English",
+						"日本語"
+					],
+					"saveAs": "reference",
+					"fontSize": 12,
+					"method": "ObjectMethods/Demo_Launcher_lang.4dm",
+					"events": [
+						"onDataChange"
+					]
+				},
+				"cardBg": {
+					"type": "rectangle",
+					"left": 32,
+					"top": 140,
+					"width": 352,
+					"height": 148,
+					"fill": "#F0F4F8",
+					"borderRadius": 10,
+					"borderStyle": "solid",
+					"stroke": "#D9E2EC"
+				},
+				"cardTitle": {
+					"type": "text",
+					"left": 50,
+					"top": 156,
+					"width": 316,
+					"height": 22,
+					"text": ":xliff:Card_Capabilities",
+					"fontSize": 15,
+					"stroke": "#102A43",
+					"fontWeight": "bold"
+				},
+				"cardDesc": {
+					"type": "text",
+					"left": 50,
+					"top": 184,
+					"width": 316,
+					"height": 52,
+					"text": "190 input formats, OCR and table models, four output formats — read live from the engine in milliseconds.",
+					"fontSize": 12,
+					"stroke": "#627D98"
+				},
+				"cardOpen": {
+					"type": "button",
+					"left": 50,
+					"top": 246,
+					"width": 316,
+					"height": 28,
+					"text": ":xliff:Common_Open",
+					"style": "regular",
+					"method": "ObjectMethods/Demo_Launcher_capabilities.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"cardBg2": {
+					"type": "rectangle",
+					"left": 400,
+					"top": 140,
+					"width": 352,
+					"height": 148,
+					"fill": "#F0F4F8",
+					"borderRadius": 10,
+					"borderStyle": "solid",
+					"stroke": "#D9E2EC"
+				},
+				"cardTitle2": {
+					"type": "text",
+					"left": 418,
+					"top": 156,
+					"width": 316,
+					"height": 22,
+					"text": ":xliff:Card_Convert",
+					"fontSize": 15,
+					"stroke": "#102A43",
+					"fontWeight": "bold"
+				},
+				"cardDesc2": {
+					"type": "text",
+					"left": 418,
+					"top": 184,
+					"width": 316,
+					"height": 52,
+					"text": ":xliff:Card_Convert_Desc",
+					"fontSize": 12,
+					"stroke": "#627D98"
+				},
+				"cardOpen2": {
+					"type": "button",
+					"left": 418,
+					"top": 246,
+					"width": 316,
+					"height": 28,
+					"text": ":xliff:Common_Open",
+					"style": "regular",
+					"method": "ObjectMethods/Demo_Launcher_convert.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"cardBg3": {
+					"type": "rectangle",
+					"left": 32,
+					"top": 304,
+					"width": 352,
+					"height": 148,
+					"fill": "#F0F4F8",
+					"borderRadius": 10,
+					"borderStyle": "solid",
+					"stroke": "#D9E2EC"
+				},
+				"cardTitle3": {
+					"type": "text",
+					"left": 50,
+					"top": 320,
+					"width": 316,
+					"height": 22,
+					"text": ":xliff:Card_Queue",
+					"fontSize": 15,
+					"stroke": "#102A43",
+					"fontWeight": "bold"
+				},
+				"cardDesc3": {
+					"type": "text",
+					"left": 50,
+					"top": 348,
+					"width": 316,
+					"height": 52,
+					"text": ":xliff:Card_Queue_Desc",
+					"fontSize": 12,
+					"stroke": "#627D98"
+				},
+				"cardOpen3": {
+					"type": "button",
+					"left": 50,
+					"top": 410,
+					"width": 316,
+					"height": 28,
+					"text": ":xliff:Common_Open",
+					"style": "regular",
+					"method": "ObjectMethods/Demo_Launcher_queue.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"cardBg4": {
+					"type": "rectangle",
+					"left": 400,
+					"top": 304,
+					"width": 352,
+					"height": 148,
+					"fill": "#F0F4F8",
+					"borderRadius": 10,
+					"borderStyle": "solid",
+					"stroke": "#D9E2EC"
+				},
+				"cardTitle4": {
+					"type": "text",
+					"left": 418,
+					"top": 320,
+					"width": 316,
+					"height": 22,
+					"text": ":xliff:Card_Errors",
+					"fontSize": 15,
+					"stroke": "#102A43",
+					"fontWeight": "bold"
+				},
+				"cardDesc4": {
+					"type": "text",
+					"left": 418,
+					"top": 348,
+					"width": 316,
+					"height": 52,
+					"text": ":xliff:Card_Errors_Desc",
+					"fontSize": 12,
+					"stroke": "#627D98"
+				},
+				"cardOpen4": {
+					"type": "button",
+					"left": 418,
+					"top": 410,
+					"width": 316,
+					"height": 28,
+					"text": ":xliff:Common_Open",
+					"style": "regular",
+					"method": "ObjectMethods/Demo_Launcher_errors.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"statusLine": {
+					"type": "input",
+					"left": 32,
+					"top": 468,
+					"width": 500,
+					"height": 18,
+					"dataSource": "Form.status",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"fontSize": 11,
+					"stroke": "#627D98",
+					"multiline": "no"
+				},
+				"hint": {
+					"type": "text",
+					"left": 32,
+					"top": 492,
+					"width": 736,
+					"height": 16,
+					"text": ":xliff:Launcher_Hint",
+					"fontSize": 11,
+					"stroke": "#627D98"
+				}
+			}
+		}
+	],
+	"method": "method.4dm"
+}

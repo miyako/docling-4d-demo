@@ -1,0 +1,449 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"name": "Demo_Capabilities",
+	"windowTitle": ":xliff:Window_Capabilities",
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 960,
+	"windowMinHeight": 700,
+	"windowMaxWidth": 960,
+	"windowMaxHeight": 700,
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"colorScheme": "light",
+	"menuBar": "Menu Bar #1",
+	"events": [
+		"onLoad",
+		"onUnload"
+	],
+	"destination": "detailScreen",
+	"pages": [
+		{
+			"objects": {
+				"pageBg": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 960,
+					"height": 700,
+					"fill": "#FFFFFF"
+				}
+			}
+		},
+		{
+			"objects": {
+				"band": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 960,
+					"height": 76,
+					"fill": "#102A43"
+				},
+				"bandTitle": {
+					"type": "text",
+					"left": 24,
+					"top": 16,
+					"width": 912,
+					"height": 26,
+					"text": ":xliff:Caps_Title",
+					"fontSize": 18,
+					"stroke": "#FFFFFF",
+					"fontWeight": "bold"
+				},
+				"bandSub": {
+					"type": "input",
+					"left": 26,
+					"top": 44,
+					"width": 700,
+					"height": 18,
+					"dataSource": "Form.headline",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"fontSize": 12,
+					"stroke": "#9FB3C8",
+					"multiline": "no"
+				},
+				"statBg0": {
+					"type": "rectangle",
+					"left": 24,
+					"top": 92,
+					"width": 216,
+					"height": 84,
+					"fill": "#F0F4F8",
+					"borderRadius": 10
+				},
+				"statFormats": {
+					"type": "input",
+					"left": 40,
+					"top": 106,
+					"width": 184,
+					"height": 26,
+					"dataSource": "Form.statFormats",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"fontSize": 22,
+					"stroke": "#102A43",
+					"multiline": "no",
+					"fontWeight": "bold"
+				},
+				"statFormatsLabel": {
+					"type": "input",
+					"left": 40,
+					"top": 138,
+					"width": 184,
+					"height": 16,
+					"dataSource": "Form.statFormatsLabel",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"fontSize": 11,
+					"stroke": "#627D98",
+					"multiline": "no"
+				},
+				"statBg1": {
+					"type": "rectangle",
+					"left": 256,
+					"top": 92,
+					"width": 216,
+					"height": 84,
+					"fill": "#F0F4F8",
+					"borderRadius": 10
+				},
+				"statOutputs": {
+					"type": "input",
+					"left": 272,
+					"top": 106,
+					"width": 184,
+					"height": 26,
+					"dataSource": "Form.statOutputs",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"fontSize": 22,
+					"stroke": "#102A43",
+					"multiline": "no",
+					"fontWeight": "bold"
+				},
+				"statOutputsLabel": {
+					"type": "input",
+					"left": 272,
+					"top": 138,
+					"width": 184,
+					"height": 16,
+					"dataSource": "Form.statOutputsLabel",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"fontSize": 11,
+					"stroke": "#627D98",
+					"multiline": "no"
+				},
+				"statBg2": {
+					"type": "rectangle",
+					"left": 488,
+					"top": 92,
+					"width": 216,
+					"height": 84,
+					"fill": "#F0F4F8",
+					"borderRadius": 10
+				},
+				"statFeatures": {
+					"type": "input",
+					"left": 504,
+					"top": 106,
+					"width": 184,
+					"height": 26,
+					"dataSource": "Form.statFeatures",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"fontSize": 22,
+					"stroke": "#102A43",
+					"multiline": "no",
+					"fontWeight": "bold"
+				},
+				"statFeaturesLabel": {
+					"type": "input",
+					"left": 504,
+					"top": 138,
+					"width": 184,
+					"height": 16,
+					"dataSource": "Form.statFeaturesLabel",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"fontSize": 11,
+					"stroke": "#627D98",
+					"multiline": "no"
+				},
+				"statBg3": {
+					"type": "rectangle",
+					"left": 720,
+					"top": 92,
+					"width": 216,
+					"height": 84,
+					"fill": "#F0F4F8",
+					"borderRadius": 10
+				},
+				"statUpstream": {
+					"type": "input",
+					"left": 736,
+					"top": 106,
+					"width": 184,
+					"height": 26,
+					"dataSource": "Form.statUpstream",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"fontSize": 22,
+					"stroke": "#102A43",
+					"multiline": "no",
+					"fontWeight": "bold"
+				},
+				"statUpstreamLabel": {
+					"type": "input",
+					"left": 736,
+					"top": 138,
+					"width": 184,
+					"height": 16,
+					"dataSource": "Form.statUpstreamLabel",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"fontSize": 11,
+					"stroke": "#627D98",
+					"multiline": "no"
+				},
+				"formatsHeading": {
+					"type": "text",
+					"left": 24,
+					"top": 196,
+					"width": 400,
+					"height": 18,
+					"text": ":xliff:Caps_Formats",
+					"fontSize": 13,
+					"stroke": "#102A43",
+					"fontWeight": "bold"
+				},
+				"inSearch": {
+					"type": "input",
+					"left": 24,
+					"top": 220,
+					"width": 260,
+					"height": 26,
+					"dataSource": "Form.search",
+					"dataSourceTypeHint": "text",
+					"borderStyle": "solid",
+					"borderRadius": 6,
+					"fill": "#FFFFFF",
+					"fontSize": 12,
+					"multiline": "no",
+					"placeholder": ":xliff:Caps_Filter",
+					"method": "ObjectMethods/Demo_Capabilities_filter.4dm",
+					"events": [
+						"onDataChange"
+					]
+				},
+				"countLine": {
+					"type": "input",
+					"left": 296,
+					"top": 226,
+					"width": 320,
+					"height": 16,
+					"dataSource": "Form.countLine",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"fontSize": 11,
+					"stroke": "#627D98",
+					"multiline": "no"
+				},
+				"lbFormats": {
+					"type": "listbox",
+					"left": 24,
+					"top": 258,
+					"width": 600,
+					"height": 374,
+					"dataSource": "Form.formats",
+					"dataSourceTypeHint": "collection",
+					"listboxType": "collection",
+					"resizingMode": "legacy",
+					"selectionMode": "single",
+					"scrollbarVertical": "automatic",
+					"columns": [
+						{
+							"name": "fmtName",
+							"dataSource": "This.name",
+							"width": 150,
+							"minWidth": 140,
+							"truncateMode": "none",
+							"header": {
+								"name": "fmtNameHeader",
+								"text": ":xliff:Col_Format",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "fmtNote",
+							"dataSource": "This.note",
+							"width": 430,
+							"minWidth": 300,
+							"truncateMode": "none",
+							"header": {
+								"name": "fmtNoteHeader",
+								"text": ":xliff:Col_Notes",
+								"truncateMode": "none"
+							}
+						}
+					],
+					"fontSize": 12,
+					"stroke": "#334E68",
+					"fill": "#FFFFFF",
+					"method": "ObjectMethods/Demo_Capabilities_formats.4dm",
+					"events": [
+						"onSelectionChange",
+						"onClick"
+					],
+					"currentItemSource": "Form.currentFormat"
+				},
+				"exclHeading": {
+					"type": "text",
+					"left": 648,
+					"top": 196,
+					"width": 288,
+					"height": 18,
+					"text": ":xliff:Caps_Excluded",
+					"fontSize": 13,
+					"stroke": "#102A43",
+					"fontWeight": "bold"
+				},
+				"inExcluded": {
+					"type": "input",
+					"left": 648,
+					"top": 220,
+					"width": 288,
+					"height": 140,
+					"dataSource": "Form.excluded",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"fontSize": 11,
+					"stroke": "#334E68",
+					"multiline": "yes",
+					"wordwrap": "automatic",
+					"scrollbarVertical": "automatic"
+				},
+				"resHeading": {
+					"type": "text",
+					"left": 648,
+					"top": 376,
+					"width": 288,
+					"height": 18,
+					"text": ":xliff:Caps_Resources",
+					"fontSize": 13,
+					"stroke": "#102A43",
+					"fontWeight": "bold"
+				},
+				"inResources": {
+					"type": "input",
+					"left": 648,
+					"top": 400,
+					"width": 288,
+					"height": 140,
+					"dataSource": "Form.resources",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"fontSize": 11,
+					"stroke": "#334E68",
+					"multiline": "yes",
+					"wordwrap": "automatic",
+					"scrollbarVertical": "automatic"
+				},
+				"featHeading": {
+					"type": "text",
+					"left": 648,
+					"top": 556,
+					"width": 288,
+					"height": 18,
+					"text": ":xliff:Caps_Features",
+					"fontSize": 13,
+					"stroke": "#102A43",
+					"fontWeight": "bold"
+				},
+				"inFeatures": {
+					"type": "input",
+					"left": 648,
+					"top": 578,
+					"width": 288,
+					"height": 40,
+					"dataSource": "Form.features",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"fontSize": 11,
+					"stroke": "#334E68",
+					"multiline": "yes",
+					"wordwrap": "automatic",
+					"scrollbarVertical": "automatic"
+				},
+				"btnOpen": {
+					"type": "button",
+					"left": 24,
+					"top": 644,
+					"width": 260,
+					"height": 28,
+					"text": ":xliff:Caps_Open",
+					"style": "regular",
+					"method": "ObjectMethods/Demo_Capabilities_open.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"btnClose": {
+					"type": "button",
+					"left": 872,
+					"top": 644,
+					"width": 64,
+					"height": 28,
+					"text": ":xliff:Common_Close",
+					"style": "regular",
+					"action": "cancel"
+				}
+			}
+		}
+	],
+	"method": "method.4dm"
+}

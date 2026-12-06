@@ -1,0 +1,9 @@
+{
+	"version": 2100,
+	"dependencies": {
+		"docling-4d": {
+			"github": "miyako/docling-4d",
+			"version": "0.1.0"
+		}
+	}
+}
