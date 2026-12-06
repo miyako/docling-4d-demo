@@ -325,11 +325,6 @@
 					"fontSize": 12,
 					"stroke": "#334E68",
 					"fill": "#FFFFFF",
-					"method": "ObjectMethods/Demo_Capabilities_formats.4dm",
-					"events": [
-						"onSelectionChange",
-						"onClick"
-					],
 					"currentItemSource": "Form.currentFormat"
 				},
 				"exclHeading": {

@@ -456,8 +456,7 @@ def build_capabilities():
     page1.append(listbox("lbFormats", 24, 258, 600, 374, "Form.formats", [
         ("fmtName", "Format", "This.name", 150, 140),
         ("fmtNote", "Notes", "This.note", 430, 300),
-    ], method="Demo_Capabilities_formats", events=["onSelectionChange", "onClick"],
-        current="Form.currentFormat"))
+    ], current="Form.currentFormat"))
 
     page1.append(text("exclHeading", 648, 196, 288, 18, "Refused by policy", 13,
                       bold=True, color=INK))
@@ -488,7 +487,7 @@ def build_convert():
     page0 = [rect("pageBg", 0, 0, W, H, PAGE_BG)]
     page1 = header("Convert a document", "", W, height=72)
     page1.append(text("lblSample", 24, 86, 300, 16, "Sample", 11, color=MUTED))
-    page1.append(dropdown("samplePicker", 24, 110, 320, 26, "Form.sample",
+    page1.append(dropdown("samplePicker", 24, 110, 320, 26, "Form.source",
                           SAMPLE_FILES, method="Demo_Convert_sample"))
     page1.append(text("lblTo", 360, 86, 160, 16, "Output format", 11,
                       color=MUTED))

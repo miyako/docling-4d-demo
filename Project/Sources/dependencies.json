@@ -3,7 +3,7 @@
 	"dependencies": {
 		"docling-4d": {
 			"github": "miyako/docling-4d",
-			"version": "0.1.0"
+			"version": "0.1.2"
 		}
 	}
 }
