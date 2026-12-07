@@ -1,3 +1,4 @@
+//%attributes = {}
 // Demo_Convert_onCache -- step one of the reuse path finished: a .dclx exists.
 //
 // The cache is a full DoclingDocument with everything the layout model
@@ -20,7 +21,7 @@ Form.cachePath:=String($payload.path)
 Form.cacheMs:=Num($payload.ms)
 Form.envelope:=String($payload.envelope)
 
-If (String(Form.to)="dclx")
+If (Form.to.currentValue="dclx")
 	// Nothing to convert to: report the cache itself.
 	Form.busy:=False
 	Form.status:="done"

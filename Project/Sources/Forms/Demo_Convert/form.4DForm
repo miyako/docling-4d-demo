@@ -87,17 +87,7 @@
 					"width": 320,
 					"height": 26,
 					"dataSource": "Form.source",
-					"dataSourceTypeHint": "text",
-					"choiceList": [
-						"report_en.pdf",
-						"report_ja.pdf",
-						"scan_en.png",
-						"spec.docx",
-						"sales.xlsx",
-						"page.html",
-						"notes.md"
-					],
-					"saveAs": "value",
+					"dataSourceTypeHint": "object",
 					"fontSize": 12,
 					"method": "ObjectMethods/Demo_Convert_sample.4dm",
 					"events": [
@@ -121,14 +111,7 @@
 					"width": 160,
 					"height": 26,
 					"dataSource": "Form.to",
-					"dataSourceTypeHint": "text",
-					"choiceList": [
-						"md",
-						"json",
-						"chunks",
-						"dclx"
-					],
-					"saveAs": "value",
+					"dataSourceTypeHint": "object",
 					"fontSize": 12,
 					"method": "ObjectMethods/Demo_Convert_to.4dm",
 					"events": [
@@ -396,6 +379,13 @@
 					"resizingMode": "legacy",
 					"selectionMode": "single",
 					"scrollbarVertical": "automatic",
+					"fontSize": 12,
+					"stroke": "#334E68",
+					"fill": "#FFFFFF",
+					"method": "ObjectMethods/Demo_Convert_chunk.4dm",
+					"events": [
+						"onSelectionChange"
+					],
 					"columns": [
 						{
 							"name": "chunkN",
@@ -407,6 +397,9 @@
 								"name": "chunkNHeader",
 								"text": ":xliff:Col_Seq",
 								"truncateMode": "none"
+							},
+							"footer": {
+								"name": "Footer1"
 							}
 						},
 						{
@@ -419,6 +412,9 @@
 								"name": "chunkHeadHeader",
 								"text": ":xliff:Col_Headings",
 								"truncateMode": "none"
+							},
+							"footer": {
+								"name": "Footer2"
 							}
 						},
 						{
@@ -431,6 +427,9 @@
 								"name": "chunkItemsHeader",
 								"text": ":xliff:Col_Items",
 								"truncateMode": "none"
+							},
+							"footer": {
+								"name": "Footer3"
 							}
 						},
 						{
@@ -443,15 +442,11 @@
 								"name": "chunkTextHeader",
 								"text": ":xliff:Col_Text",
 								"truncateMode": "none"
+							},
+							"footer": {
+								"name": "Footer4"
 							}
 						}
-					],
-					"fontSize": 12,
-					"stroke": "#334E68",
-					"fill": "#FFFFFF",
-					"method": "ObjectMethods/Demo_Convert_chunk.4dm",
-					"events": [
-						"onSelectionChange"
 					]
 				},
 				"chunkPreview": {
@@ -499,5 +494,12 @@
 			}
 		}
 	],
-	"method": "method.4dm"
+	"method": "method.4dm",
+	"editor": {
+		"activeView": "View 1",
+		"defaultView": "View 1",
+		"views": {
+			"View 1": {}
+		}
+	}
 }

@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE base SYSTEM "http://www.4d.com/dtd/2007/base.dtd">
+<!DOCTYPE base SYSTEM "http://www.4d.com/dtd/2007/base.dtd" >
 <base name="docling-4d-demo" uuid="3F1A6C0B24D94E2F8A7C5B1D09E6F3A2" collation_locale="en">
-  <schema name="DEFAULT_SCHEMA"/>
-  <base_extra><journal_file journal_file_enabled="false"/></base_extra>
+	<schema name="DEFAULT_SCHEMA"/>
+	<base_extra>
+		<journal_file journal_file_enabled="false"/>
+	</base_extra>
 </base>

@@ -1,3 +1,4 @@
+//%attributes = {}
 // Demo_Convert_init -- give every bound expression a value before the form
 // draws for the first time.
 //
@@ -9,11 +10,11 @@ If (Form.ready=True)
 End if 
 Form.ready:=True
 
-If (String(Form.source)="")
-	Form.source:="report_en.pdf"
+If (Form.source=Null)
+	Form.source:={values: ["report_en.pdf"; "report_ja.pdf"; "scan_en.png"; "spec.docx"; "sales.xlsx"; "page.html"; "notes.md"]; index: 0}
 End if 
-If (String(Form.to)="")
-	Form.to:="md"
+If (Form.to=Null)
+	Form.to:={values: ["md"; "json"; "chunks"; "dclx"]; index: 0}
 End if 
 
 Form.ocr:=True

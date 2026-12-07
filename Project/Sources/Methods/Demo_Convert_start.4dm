@@ -1,3 +1,4 @@
+//%attributes = {}
 // Demo_Convert_start -- launch one asynchronous conversion.
 //
 // $reuse runs the two-step cache path instead: convert to .dclx once, then
@@ -14,10 +15,10 @@ If (Form.busy=True)
 	return 
 End if 
 
-$file:=Folder("/RESOURCES/samples").file(String(Form.source))
+$file:=Folder("/RESOURCES/samples").file(Form.source.currentValue)
 If (Not($file.exists))
 	Form.status:="no sample"
-	Form.timing:="Resources/samples/"+String(Form.source)+" is missing."
+	Form.timing:="Resources/samples/"+Form.source.currentValue+" is missing."
 	return 
 End if 
 

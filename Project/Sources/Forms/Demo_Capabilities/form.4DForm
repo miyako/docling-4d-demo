@@ -296,6 +296,10 @@
 					"resizingMode": "legacy",
 					"selectionMode": "single",
 					"scrollbarVertical": "automatic",
+					"fontSize": 12,
+					"stroke": "#334E68",
+					"fill": "#FFFFFF",
+					"currentItemSource": "Form.currentFormat",
 					"columns": [
 						{
 							"name": "fmtName",
@@ -307,6 +311,10 @@
 								"name": "fmtNameHeader",
 								"text": ":xliff:Col_Format",
 								"truncateMode": "none"
+							},
+							"enterable": false,
+							"footer": {
+								"name": "Footer1"
 							}
 						},
 						{
@@ -319,13 +327,13 @@
 								"name": "fmtNoteHeader",
 								"text": ":xliff:Col_Notes",
 								"truncateMode": "none"
+							},
+							"enterable": false,
+							"footer": {
+								"name": "Footer2"
 							}
 						}
-					],
-					"fontSize": 12,
-					"stroke": "#334E68",
-					"fill": "#FFFFFF",
-					"currentItemSource": "Form.currentFormat"
+					]
 				},
 				"exclHeading": {
 					"type": "text",

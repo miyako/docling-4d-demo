@@ -14,9 +14,9 @@
 
 // The documents in Resources/samples, with a one-line reason to look at them.
 shared singleton Class constructor()
-
-Function samples() -> $samples : Collection
-
+	
+Function samples()->$samples : Collection
+	
 	$samples:=New collection
 	$samples.push(New object("file"; "report_en.pdf"; "title"; "English report · 2 pages, one table"))
 	$samples.push(New object("file"; "report_ja.pdf"; "title"; "Japanese report · CJK text layer"))
@@ -25,15 +25,15 @@ Function samples() -> $samples : Collection
 	$samples.push(New object("file"; "sales.xlsx"; "title"; "Excel workbook · two sheets"))
 	$samples.push(New object("file"; "page.html"; "title"; "HTML page · nested markup"))
 	$samples.push(New object("file"; "notes.md"; "title"; "Markdown · already structured"))
-
-// ---------------------------------------------------------------------------
-// formats
-// ---------------------------------------------------------------------------
-
-// Curated notes for the formats a reader is most likely to look for. Anything
-// missing falls back to a coarse group note, so all 190 rows say something.
-Function formatNotes() -> $notes : Object
-
+	
+	// ---------------------------------------------------------------------------
+	// formats
+	// ---------------------------------------------------------------------------
+	
+	// Curated notes for the formats a reader is most likely to look for. Anything
+	// missing falls back to a coarse group note, so all 190 rows say something.
+Function get formatNotes()->$notes : Object
+	
 	$notes:=New object
 	$notes.pdf:="PDF · layout model + OCR"
 	$notes.docx:="Word · OOXML"
@@ -108,19 +108,19 @@ Function formatNotes() -> $notes : Object
 	$notes.text:="Plain text"
 	$notes.log:="Log file"
 	$notes.dclx:="Docling cache · reuse to skip OCR"
-
-Function formatGroups() -> $groups : Object
-
+	
+Function get formatGroups()->$groups : Object
+	
 	$groups:=New object
 	$groups.office:="doc;docm;dot;dotm;dotx;dotx;odt;ott;fodt;rtf;pages;abw;wpd;wp;wp5;wp6;wps;wpt;hwp;hwpx;wps;cwk;mcw;lwp;mw;mw;sda;sdd;sdw;vor;zabw;wq1;wq2;wrk;wri;qpw"
 	$groups.sheet:="csv;tsv;slk;sylk;dif;wk1;wk2;wk3;wk4;wks;123;wb1;wb2;wb3;xlr;xlt;xltm;xltx;xlsb;et;ett;sxc;sxg"
 	$groups.slide:="fodp;otp;pot;potm;potx;pps;ppsm;ppsx;pptm;sxi;sti;stc;key"
 	$groups.image:="cgm;djvu;djv;pbd"
-	$groups.code:="bash;bat;c;cc;cfg;cjs;clj;cmake;cmd;conf;cpp;cs;css;cxx;dart;diff;dockerfile;env;erl;ex;exs;fish;go;gql;gradle;graphql;groovy;h;hh;hpp;hs;ini;java;jl;js;jsx;kt;kts;less;lua;m;makefile;mjs;mk;mm;nxml;patch;php;pl;pm;properties;proto;ps1;py;pyi;r;rb;rs;scala;scss;sh;sql;swift;ts;tsx;zsh;tex;latex"
+	$groups.code:="bash;bat;c;cc;cfg;cjs;clj;cmake;cmd;conf;cpp;cs;css;cxx;dart;diff;dockerfile;env;erl;ex;exs;fish;go;gql;gradle;graphql;groovy;h;hh;hpp;hs;ini;java;jl;js;jsx;kt;kts;less;lua;m;makefile;mjs;mk;mm;nxml;patch;php;pl;pm;properties;proto;ps1;py;pyi;r;rb;rs;"+"scala;scss;sh;sql;swift;ts;tsx;zsh;tex;latex"
 	$groups.data:="dbf;nxml;prn;sgl"
-
-Function noteFor($ext : Text) -> $note : Text
-
+	
+Function noteFor($ext : Text)->$note : Text
+	
 	var $notes; $groups : Object
 	$notes:=This.formatNotes
 	$groups:=This.formatGroups
@@ -144,10 +144,10 @@ Function noteFor($ext : Text) -> $note : Text
 		Else 
 			$note:="Accepted input format"
 	End case 
-
-// The capability report as list box rows: one row per input format.
-Function formatRows($capabilities : Object) -> $rows : Collection
-
+	
+	// The capability report as list box rows: one row per input format.
+Function formatRows($capabilities : Object)->$rows : Collection
+	
 	var $names : Collection
 	var $ext : Text
 	$rows:=New collection
@@ -155,15 +155,15 @@ Function formatRows($capabilities : Object) -> $rows : Collection
 	For each ($ext; $names)
 		$rows.push(New object("name"; $ext; "note"; This.noteFor($ext)))
 	End for each 
-
-// ---------------------------------------------------------------------------
-// error cases
-// ---------------------------------------------------------------------------
-
-// One entry per documented error code. `hint` says what the demo does; it is
-// shown as soon as the row is selected, before anything is run.
-Function errorCases() -> $cases : Collection
-
+	
+	// ---------------------------------------------------------------------------
+	// error cases
+	// ---------------------------------------------------------------------------
+	
+	// One entry per documented error code. `hint` says what the demo does; it is
+	// shown as soon as the row is selected, before anything is run.
+Function errorCases()->$cases : Collection
+	
 	$cases:=New collection
 	$cases.push(New object("id"; "output"; "title"; "Output format not supported"; "code"; "unsupported_output"; \
 		"hint"; "to:\"pdf\" — the four outputs are md, json, chunks and dclx. Refused before the engine starts."))
@@ -183,31 +183,31 @@ Function errorCases() -> $cases : Collection
 		"hint"; "timeoutMs:1 — the engine is stopped mid-conversion and the partial work discarded."))
 	$cases.push(New object("id"; "cancel"; "title"; "Cancellation"; "code"; "cancelled"; \
 		"hint"; "convertAsync then cancel() — the callback still arrives, with error.code = cancelled."))
-
-// ---------------------------------------------------------------------------
-// envelopes
-// ---------------------------------------------------------------------------
-
-// Turn a docling-4d result envelope into something that survives the trip
-// through CALL FORM to another process.
-//
-// The value of an envelope can be Text, Object, Blob or 4D.File. A Blob and a
-// 4D.File reference do not travel between processes ([-10721] "Not supported
-// value type"), so they are reduced to a size and a path here. JSON output is
-// stringified for the same reason: the receiving form re-parses it.
-Function pack($result : Variant) -> $out : Object
-
+	
+	// ---------------------------------------------------------------------------
+	// envelopes
+	// ---------------------------------------------------------------------------
+	
+	// Turn a docling-4d result envelope into something that survives the trip
+	// through CALL FORM to another process.
+	//
+	// The value of an envelope can be Text, Object, Blob or 4D.File. A Blob and a
+	// 4D.File reference do not travel between processes ([-10721] "Not supported
+	// value type"), so they are reduced to a size and a path here. JSON output is
+	// stringified for the same reason: the receiving form re-parses it.
+Function pack($result : Variant)->$out : Object
+	
 	var $type : Integer
 	var $value : Variant
 	var $isFile : Boolean
-
+	
 	$out:=New object("ok"; False)
 	If (Value type($result)#Is object)
 		$out.code:="not_an_envelope"
 		$out.message:="The callback did not receive an object"
 		return $out
 	End if 
-
+	
 	$out.ok:=Bool($result.ok)
 	If (Value type($result.meta)=Is object)
 		$out.format:=String($result.meta.format)
@@ -215,7 +215,7 @@ Function pack($result : Variant) -> $out : Object
 		$out.ms:=Num($result.meta.durationMs)
 		$out.upstream:=String($result.meta.upstreamVersion)
 	End if 
-
+	
 	If (Not($out.ok))
 		If (Value type($result.error)=Is object)
 			$out.code:=String($result.error.code)
@@ -227,14 +227,14 @@ Function pack($result : Variant) -> $out : Object
 			$out.code:="unknown_error"
 		End if 
 	End if 
-
+	
 	$value:=$result.value
 	$type:=Value type($value)
 	Case of 
 		: ($type=Is text)
 			$out.kind:="text"
 			$out.text:=String($value)
-		: ($type=Is blob)
+		: ($type=Is BLOB)
 			$out.kind:="blob"
 			$out.bytes:=BLOB size($value)
 		: ($type=Is object)
@@ -243,7 +243,7 @@ Function pack($result : Variant) -> $out : Object
 				$isFile:=OB Instance of($value; 4D.File)
 			Catch
 				$isFile:=False
-			End try 
+			End try
 			If ($isFile)
 				$out.kind:="file"
 				$out.path:=$value.platformPath
@@ -258,21 +258,21 @@ Function pack($result : Variant) -> $out : Object
 		Else 
 			$out.kind:="type_"+String($type)
 	End case 
-
+	
 	// The raw envelope, for the Envelope tab. A Blob cannot be serialised, so
 	// the fallback says so instead of failing the whole callback.
 	Try
 		$out.envelope:=JSON Stringify($result; *)
 	Catch
 		$out.envelope:="The envelope itself could not be serialised (it carries a Blob)."
-	End try 
-
-// ---------------------------------------------------------------------------
-// rendering
-// ---------------------------------------------------------------------------
-
-Function prettyJson($json : Text) -> $text : Text
-
+	End try
+	
+	// ---------------------------------------------------------------------------
+	// rendering
+	// ---------------------------------------------------------------------------
+	
+Function prettyJson($json : Text)->$text : Text
+	
 	$text:=$json
 	If ($json="")
 		return ""
@@ -281,17 +281,17 @@ Function prettyJson($json : Text) -> $text : Text
 		$text:=JSON Stringify(JSON Parse($json); *)
 	Catch
 		$text:=$json
-	End try 
-
-// One list box row per chunk, whichever chunker produced them.
-Function chunkRows($json : Text) -> $rows : Collection
-
+	End try
+	
+	// One list box row per chunk, whichever chunker produced them.
+Function chunkRows($json : Text)->$rows : Collection
+	
 	var $root : Object
 	var $keys; $list; $headings : Collection
 	var $item; $row : Object
 	var $key : Text
 	var $n : Integer
-
+	
 	$rows:=New collection
 	If ($json="")
 		return $rows
@@ -315,7 +315,7 @@ Function chunkRows($json : Text) -> $rows : Collection
 			If (Value type($item.headings)=Is collection)
 				$headings:=$item.headings
 			End if 
-			$row:=New object( \
+			$row:=New object(\
 				"n"; String($n); \
 				"headings"; This.joinText($headings); \
 				"items"; This.joinText($item.doc_items); \
@@ -323,9 +323,9 @@ Function chunkRows($json : Text) -> $rows : Collection
 			$rows.push($row)
 		End for each 
 	End for each 
-
-Function joinText($values : Variant) -> $text : Text
-
+	
+Function joinText($values : Variant)->$text : Text
+	
 	var $items : Collection
 	var $item : Variant
 	$text:=""
@@ -335,17 +335,17 @@ Function joinText($values : Variant) -> $text : Text
 			$text:=($text="") ? String($item) : ($text+", "+String($item))
 		End for each 
 	End if 
-
-// Two-decimal milliseconds, for a timing line that does not jump around.
-Function ms($value : Variant) -> $text : Text
-
+	
+	// Two-decimal milliseconds, for a timing line that does not jump around.
+Function ms($value : Variant)->$text : Text
+	
 	$text:=String(Num($value); "###,##0")+" ms"
-
-// Byte counts need a format wide enough for the digits: 4D prints "<<<" when a
-// number does not fit the pattern, so "0.0" is only safe below 10 units. This
-// is the one formatting bug the acceptance run caught on every sample.
-Function bytes($value : Variant) -> $text : Text
-
+	
+	// Byte counts need a format wide enough for the digits: 4D prints "<<<" when a
+	// number does not fit the pattern, so "0.0" is only safe below 10 units. This
+	// is the one formatting bug the acceptance run caught on every sample.
+Function bytes($value : Variant)->$text : Text
+	
 	var $n : Integer
 	$n:=Num($value)
 	Case of 
@@ -356,23 +356,23 @@ Function bytes($value : Variant) -> $text : Text
 		Else 
 			$text:=String($n/(1024*1024); "#,##0.0")+" MB"
 	End case 
-
-// ---------------------------------------------------------------------------
-// small shared state
-// ---------------------------------------------------------------------------
-
-// The one thing that survives a window: the language choice. Storage accepts
-// only shared objects, so the scalar lives inside one -- and the object is
-// *replaced* inside Use (Storage) rather than mutated through a nested
-// reference. Two runtime errors proved that the difference matters on the
-// second launch, when Storage has been restored from the data file:
-//   [-10702] writing $settings.language after Use ($settings)  -- not writable
-//   [-10719] writing Storage.demo_settings.language inside Use (Storage)
-// Assigning Storage's own property is the one write 4D accepts in every case,
-// and it is also what the 4D skills recommend for Storage. A --dataless
-// headless run never restores Storage, so it never sees either failure.
-Function currentLanguage() -> $language : Integer
-
+	
+	// ---------------------------------------------------------------------------
+	// small shared state
+	// ---------------------------------------------------------------------------
+	
+	// The one thing that survives a window: the language choice. Storage accepts
+	// only shared objects, so the scalar lives inside one -- and the object is
+	// *replaced* inside Use (Storage) rather than mutated through a nested
+	// reference. Two runtime errors proved that the difference matters on the
+	// second launch, when Storage has been restored from the data file:
+	//   [-10702] writing $settings.language after Use ($settings)  -- not writable
+	//   [-10719] writing Storage.demo_settings.language inside Use (Storage)
+	// Assigning Storage's own property is the one write 4D accepts in every case,
+	// and it is also what the 4D skills recommend for Storage. A --dataless
+	// headless run never restores Storage, so it never sees either failure.
+Function currentLanguage()->$language : Integer
+	
 	If (Storage.demo_settings=Null)
 		Use (Storage)
 			Storage.demo_settings:=New shared object("language"; 1)
@@ -382,9 +382,9 @@ Function currentLanguage() -> $language : Integer
 	If ($language=0)
 		$language:=1
 	End if 
-
+	
 Function applyLanguage($language : Integer)
-
+	
 	If ($language=0)
 		$language:=1
 	End if 
@@ -392,17 +392,18 @@ Function applyLanguage($language : Integer)
 		Storage.demo_settings:=New shared object("language"; $language)
 	End use 
 	SET DATABASE LOCALIZATION(($language=2) ? "ja" : "en")
-
-// Localized string with a fallback: an ID missing from the current .lproj
-// returns "", and an empty label looks like a layout bug rather than a
-// translation gap.
-Function localised($key : Text; $fallback : Text) -> $text : Text
-
+	
+	// Localized string with a fallback: an ID missing from the current .lproj
+	// returns "", and an empty label looks like a layout bug rather than a
+	// translation gap.
+Function localised($key : Text; $fallback : Text)->$text : Text
+	
 	$text:=Localized string($key)
 	If ($text="")
 		$text:=$fallback
 	End if 
-
-Function yesNo($value : Variant) -> $text : Text
-
+	
+Function yesNo($value : Variant)->$text : Text
+	
 	$text:=(Bool($value)=True) ? "yes" : "no"
+	

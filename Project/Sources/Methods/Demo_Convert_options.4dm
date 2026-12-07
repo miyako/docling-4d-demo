@@ -1,14 +1,15 @@
+//%attributes = {}
 // Demo_Convert_options -- the docling-4d option object the form describes.
 //
 // Only keys the user actually changed are sent. docling-4d validates every key
 // and answers invalid_options for anything it does not know, so a typo here
 // shows up as a visible error envelope rather than a silently ignored option.
 
-#DECLARE() ->$options : Object
+#DECLARE()->$options : Object
 
 var $tokens : Integer
 
-$options:=New object("to"; Form.to)
+$options:=New object("to"; Form.to.currentValue)
 
 If (Form.ocr=False)
 	$options.ocr:=False
@@ -24,7 +25,7 @@ End if
 If (String(Form.pages)#"")
 	$options.pages:=String(Form.pages)
 End if 
-If (Form.to="chunks")
+If (Form.to.currentValue="chunks")
 	$options.chunker:=Form.chunker
 	If (Form.chunker="hybrid")
 		$tokens:=Num(Form.maxTokens)
