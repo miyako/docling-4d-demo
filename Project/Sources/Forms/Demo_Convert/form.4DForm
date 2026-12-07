@@ -30,11 +30,22 @@
 					"width": 1140,
 					"height": 780,
 					"fill": "#FFFFFF"
-				}
-			}
-		},
-		{
-			"objects": {
+				},
+				"tabOutput": {
+					"type": "tab",
+					"left": 24,
+					"top": 206,
+					"width": 1092,
+					"height": 26,
+					"labels": [
+						":xliff:Tab_Markdown",
+						":xliff:Tab_Json",
+						":xliff:Tab_Chunks",
+						":xliff:Tab_Envelope"
+					],
+					"action": "gotoPage",
+					"fontSize": 12
+				},
 				"band": {
 					"type": "rectangle",
 					"left": 0,
@@ -60,7 +71,7 @@
 					"top": 44,
 					"width": 880,
 					"height": 18,
-					"dataSource": "Form.headline",
+					"dataSource": "Form:C1466.headline",
 					"dataSourceTypeHint": "text",
 					"enterable": false,
 					"focusable": false,
@@ -80,20 +91,6 @@
 					"fontSize": 11,
 					"stroke": "#627D98"
 				},
-				"samplePicker": {
-					"type": "dropdown",
-					"left": 24,
-					"top": 110,
-					"width": 320,
-					"height": 26,
-					"dataSource": "Form.source",
-					"dataSourceTypeHint": "object",
-					"fontSize": 12,
-					"method": "ObjectMethods/Demo_Convert_sample.4dm",
-					"events": [
-						"onDataChange"
-					]
-				},
 				"lblTo": {
 					"type": "text",
 					"left": 360,
@@ -104,19 +101,35 @@
 					"fontSize": 11,
 					"stroke": "#627D98"
 				},
-				"toPicker": {
-					"type": "dropdown",
-					"left": 360,
-					"top": 110,
-					"width": 160,
-					"height": 26,
-					"dataSource": "Form.to",
-					"dataSourceTypeHint": "object",
-					"fontSize": 12,
-					"method": "ObjectMethods/Demo_Convert_to.4dm",
-					"events": [
-						"onDataChange"
-					]
+				"lblPages": {
+					"type": "text",
+					"left": 528,
+					"top": 153,
+					"width": 46,
+					"height": 16,
+					"text": ":xliff:Convert_Pages",
+					"fontSize": 11,
+					"stroke": "#627D98"
+				},
+				"lblChunker": {
+					"type": "text",
+					"left": 682,
+					"top": 153,
+					"width": 54,
+					"height": 16,
+					"text": ":xliff:Convert_Chunker",
+					"fontSize": 11,
+					"stroke": "#627D98"
+				},
+				"lblTokens": {
+					"type": "text",
+					"left": 890,
+					"top": 153,
+					"width": 62,
+					"height": 16,
+					"text": ":xliff:Convert_Tokens",
+					"fontSize": 11,
+					"stroke": "#627D98"
 				},
 				"statusLine": {
 					"type": "input",
@@ -124,7 +137,7 @@
 					"top": 88,
 					"width": 470,
 					"height": 16,
-					"dataSource": "Form.status",
+					"dataSource": "Form:C1466.status",
 					"dataSourceTypeHint": "text",
 					"enterable": false,
 					"focusable": false,
@@ -135,6 +148,102 @@
 					"multiline": "no",
 					"fontWeight": "bold",
 					"textAlign": "right"
+				},
+				"cbOcr": {
+					"type": "checkbox",
+					"left": 24,
+					"top": 151,
+					"width": 116,
+					"height": 20,
+					"text": ":xliff:Convert_Ocr",
+					"dataSource": "Form:C1466.ocr",
+					"dataSourceTypeHint": "boolean",
+					"fontSize": 12,
+					"stroke": "#334E68"
+				},
+				"cbTables": {
+					"type": "checkbox",
+					"left": 156,
+					"top": 151,
+					"width": 160,
+					"height": 20,
+					"text": ":xliff:Convert_Tables",
+					"dataSource": "Form:C1466.tables",
+					"dataSourceTypeHint": "boolean",
+					"fontSize": 12,
+					"stroke": "#334E68"
+				},
+				"cbTextLayer": {
+					"type": "checkbox",
+					"left": 332,
+					"top": 151,
+					"width": 180,
+					"height": 20,
+					"text": ":xliff:Convert_TextLayer",
+					"dataSource": "Form:C1466.textLayer",
+					"dataSourceTypeHint": "boolean",
+					"fontSize": 12,
+					"stroke": "#334E68"
+				},
+				"inPages": {
+					"type": "input",
+					"left": 586,
+					"top": 151,
+					"width": 72,
+					"height": 20,
+					"dataSource": "Form:C1466.pages",
+					"dataSourceTypeHint": "text",
+					"borderStyle": "solid",
+					"borderRadius": 6,
+					"fill": "#FFFFFF",
+					"fontSize": 12,
+					"multiline": "no",
+					"placeholder": ":xliff:Convert_PagesHint"
+				},
+				"chunkerPicker": {
+					"type": "dropdown",
+					"left": 744,
+					"top": 149,
+					"width": 130,
+					"height": 26,
+					"dataSource": "Form:C1466.chunker",
+					"dataSourceTypeHint": "text",
+					"choiceList": [
+						"hierarchical",
+						"hybrid"
+					],
+					"saveAs": "value",
+					"fontSize": 12
+				},
+				"inTokens": {
+					"type": "input",
+					"left": 968,
+					"top": 151,
+					"width": 54,
+					"height": 20,
+					"dataSource": "Form:C1466.maxTokens",
+					"dataSourceTypeHint": "text",
+					"borderStyle": "solid",
+					"borderRadius": 6,
+					"fill": "#FFFFFF",
+					"fontSize": 12,
+					"multiline": "no"
+				},
+				"timingLine": {
+					"type": "input",
+					"left": 24,
+					"top": 184,
+					"width": 1092,
+					"height": 16,
+					"dataSource": "Form:C1466.timing",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"fontSize": 11,
+					"stroke": "#627D98",
+					"multiline": "no"
 				},
 				"btnRun": {
 					"type": "button",
@@ -149,6 +258,34 @@
 						"onClick"
 					],
 					"defaultButton": true
+				},
+				"samplePicker": {
+					"type": "dropdown",
+					"left": 24,
+					"top": 110,
+					"width": 320,
+					"height": 26,
+					"dataSource": "Form:C1466.source",
+					"dataSourceTypeHint": "object",
+					"fontSize": 12,
+					"method": "ObjectMethods/Demo_Convert_sample.4dm",
+					"events": [
+						"onDataChange"
+					]
+				},
+				"toPicker": {
+					"type": "dropdown",
+					"left": 360,
+					"top": 110,
+					"width": 160,
+					"height": 26,
+					"dataSource": "Form:C1466.to",
+					"dataSourceTypeHint": "object",
+					"fontSize": 12,
+					"method": "ObjectMethods/Demo_Convert_to.4dm",
+					"events": [
+						"onDataChange"
+					]
 				},
 				"btnCancel": {
 					"type": "button",
@@ -175,149 +312,11 @@
 					"events": [
 						"onClick"
 					]
-				},
-				"cbOcr": {
-					"type": "checkbox",
-					"left": 24,
-					"top": 151,
-					"width": 116,
-					"height": 20,
-					"text": ":xliff:Convert_Ocr",
-					"dataSource": "Form.ocr",
-					"dataSourceTypeHint": "boolean",
-					"fontSize": 12,
-					"stroke": "#334E68"
-				},
-				"cbTables": {
-					"type": "checkbox",
-					"left": 156,
-					"top": 151,
-					"width": 160,
-					"height": 20,
-					"text": ":xliff:Convert_Tables",
-					"dataSource": "Form.tables",
-					"dataSourceTypeHint": "boolean",
-					"fontSize": 12,
-					"stroke": "#334E68"
-				},
-				"cbTextLayer": {
-					"type": "checkbox",
-					"left": 332,
-					"top": 151,
-					"width": 180,
-					"height": 20,
-					"text": ":xliff:Convert_TextLayer",
-					"dataSource": "Form.textLayer",
-					"dataSourceTypeHint": "boolean",
-					"fontSize": 12,
-					"stroke": "#334E68"
-				},
-				"lblPages": {
-					"type": "text",
-					"left": 528,
-					"top": 153,
-					"width": 46,
-					"height": 16,
-					"text": ":xliff:Convert_Pages",
-					"fontSize": 11,
-					"stroke": "#627D98"
-				},
-				"inPages": {
-					"type": "input",
-					"left": 586,
-					"top": 151,
-					"width": 72,
-					"height": 20,
-					"dataSource": "Form.pages",
-					"dataSourceTypeHint": "text",
-					"borderStyle": "solid",
-					"borderRadius": 6,
-					"fill": "#FFFFFF",
-					"fontSize": 12,
-					"multiline": "no",
-					"placeholder": ":xliff:Convert_PagesHint"
-				},
-				"lblChunker": {
-					"type": "text",
-					"left": 682,
-					"top": 153,
-					"width": 54,
-					"height": 16,
-					"text": ":xliff:Convert_Chunker",
-					"fontSize": 11,
-					"stroke": "#627D98"
-				},
-				"chunkerPicker": {
-					"type": "dropdown",
-					"left": 744,
-					"top": 149,
-					"width": 130,
-					"height": 26,
-					"dataSource": "Form.chunker",
-					"dataSourceTypeHint": "text",
-					"choiceList": [
-						"hierarchical",
-						"hybrid"
-					],
-					"saveAs": "value",
-					"fontSize": 12
-				},
-				"lblTokens": {
-					"type": "text",
-					"left": 890,
-					"top": 153,
-					"width": 62,
-					"height": 16,
-					"text": ":xliff:Convert_Tokens",
-					"fontSize": 11,
-					"stroke": "#627D98"
-				},
-				"inTokens": {
-					"type": "input",
-					"left": 968,
-					"top": 151,
-					"width": 54,
-					"height": 20,
-					"dataSource": "Form.maxTokens",
-					"dataSourceTypeHint": "text",
-					"borderStyle": "solid",
-					"borderRadius": 6,
-					"fill": "#FFFFFF",
-					"fontSize": 12,
-					"multiline": "no"
-				},
-				"timingLine": {
-					"type": "input",
-					"left": 24,
-					"top": 184,
-					"width": 1092,
-					"height": 16,
-					"dataSource": "Form.timing",
-					"dataSourceTypeHint": "text",
-					"enterable": false,
-					"focusable": false,
-					"borderStyle": "none",
-					"fill": "transparent",
-					"fontSize": 11,
-					"stroke": "#627D98",
-					"multiline": "no"
-				},
-				"tabOutput": {
-					"type": "tab",
-					"left": 24,
-					"top": 206,
-					"width": 1092,
-					"height": 26,
-					"labels": [
-						":xliff:Tab_Markdown",
-						":xliff:Tab_Json",
-						":xliff:Tab_Chunks",
-						":xliff:Tab_Envelope"
-					],
-					"action": "gotoPage",
-					"fontSize": 12
 				}
 			}
+		},
+		{
+			"objects": {}
 		},
 		{
 			"objects": {
@@ -327,7 +326,7 @@
 					"top": 240,
 					"width": 1092,
 					"height": 516,
-					"dataSource": "Form.markdown",
+					"dataSource": "Form:C1466.markdown",
 					"dataSourceTypeHint": "text",
 					"enterable": false,
 					"focusable": false,
@@ -349,7 +348,7 @@
 					"top": 240,
 					"width": 1092,
 					"height": 516,
-					"dataSource": "Form.jsonText",
+					"dataSource": "Form:C1466.jsonText",
 					"dataSourceTypeHint": "text",
 					"borderStyle": "solid",
 					"borderRadius": 6,
@@ -373,7 +372,7 @@
 					"top": 240,
 					"width": 1092,
 					"height": 300,
-					"dataSource": "Form.chunks",
+					"dataSource": "Form:C1466.chunks",
 					"dataSourceTypeHint": "collection",
 					"listboxType": "collection",
 					"resizingMode": "legacy",
@@ -389,7 +388,7 @@
 					"columns": [
 						{
 							"name": "chunkN",
-							"dataSource": "This.n",
+							"dataSource": "This:C1470.n",
 							"width": 44,
 							"minWidth": 40,
 							"truncateMode": "none",
@@ -404,7 +403,7 @@
 						},
 						{
 							"name": "chunkHead",
-							"dataSource": "This.headings",
+							"dataSource": "This:C1470.headings",
 							"width": 300,
 							"minWidth": 180,
 							"truncateMode": "none",
@@ -419,7 +418,7 @@
 						},
 						{
 							"name": "chunkItems",
-							"dataSource": "This.items",
+							"dataSource": "This:C1470.items",
 							"width": 140,
 							"minWidth": 90,
 							"truncateMode": "none",
@@ -434,7 +433,7 @@
 						},
 						{
 							"name": "chunkText",
-							"dataSource": "This.text",
+							"dataSource": "This:C1470.text",
 							"width": 593,
 							"minWidth": 320,
 							"truncateMode": "none",
@@ -455,7 +454,7 @@
 					"top": 548,
 					"width": 1092,
 					"height": 208,
-					"dataSource": "Form.chunkText",
+					"dataSource": "Form:C1466.chunkText",
 					"dataSourceTypeHint": "text",
 					"enterable": false,
 					"focusable": false,
@@ -477,7 +476,7 @@
 					"top": 240,
 					"width": 1092,
 					"height": 516,
-					"dataSource": "Form.envelope",
+					"dataSource": "Form:C1466.envelope",
 					"dataSourceTypeHint": "text",
 					"borderStyle": "solid",
 					"borderRadius": 6,
@@ -501,5 +500,6 @@
 		"views": {
 			"View 1": {}
 		}
-	}
+	},
+	"geometryStamp": 17
 }
