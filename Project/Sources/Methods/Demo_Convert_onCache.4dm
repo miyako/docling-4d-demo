@@ -32,7 +32,7 @@ If (Form.to.currentValue="dclx")
 	return 
 End if 
 
-$file:=File(Form.cachePath)
+$file:=File(Form.cachePath; fk platform path)
 If (Not($file.exists))
 	Demo_Convert_abort("cache_missing"; "the .dclx file is gone")
 	return 
