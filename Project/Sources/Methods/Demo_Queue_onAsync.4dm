@@ -1,3 +1,4 @@
+//%attributes = {}
 // Demo_Queue_onAsync -- one row finished. The token carries the row number, so
 // four callbacks can share one handler without guessing the order.
 
@@ -9,11 +10,11 @@ var $done : Integer
 var $status : Text
 
 $index:=Num(String($payload.token))
-If (($index<1) | ($index>Form.jobs.length))
+If (($index<1) || ($index>Form.jobs.length))
 	return 
 End if 
 
-$row:=Form.jobs[$index]
+$row:=Form.jobs[$index-1]
 
 If (Bool($payload.ok)=True)
 	$row.status:="done"

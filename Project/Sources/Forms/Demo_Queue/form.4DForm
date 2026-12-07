@@ -138,6 +138,14 @@
 					"resizingMode": "legacy",
 					"selectionMode": "single",
 					"scrollbarVertical": "automatic",
+					"fontSize": 12,
+					"stroke": "#334E68",
+					"fill": "#FFFFFF",
+					"method": "ObjectMethods/Demo_Queue_select.4dm",
+					"events": [
+						"onSelectionChange"
+					],
+					"currentItemSource": "Form.currentJob",
 					"columns": [
 						{
 							"name": "qSeq",
@@ -149,6 +157,10 @@
 								"name": "qSeqHeader",
 								"text": ":xliff:Col_Seq",
 								"truncateMode": "none"
+							},
+							"enterable": false,
+							"footer": {
+								"name": "Footer1"
 							}
 						},
 						{
@@ -161,6 +173,10 @@
 								"name": "qSourceHeader",
 								"text": ":xliff:Col_Source",
 								"truncateMode": "none"
+							},
+							"enterable": false,
+							"footer": {
+								"name": "Footer2"
 							}
 						},
 						{
@@ -173,6 +189,10 @@
 								"name": "qToHeader",
 								"text": ":xliff:Col_To",
 								"truncateMode": "none"
+							},
+							"enterable": false,
+							"footer": {
+								"name": "Footer3"
 							}
 						},
 						{
@@ -185,6 +205,10 @@
 								"name": "qStatusHeader",
 								"text": ":xliff:Col_Status",
 								"truncateMode": "none"
+							},
+							"enterable": false,
+							"footer": {
+								"name": "Footer4"
 							}
 						},
 						{
@@ -197,6 +221,10 @@
 								"name": "qMsHeader",
 								"text": ":xliff:Col_Ms",
 								"truncateMode": "none"
+							},
+							"enterable": false,
+							"footer": {
+								"name": "Footer5"
 							}
 						},
 						{
@@ -209,17 +237,13 @@
 								"name": "qNoteHeader",
 								"text": ":xliff:Col_Note",
 								"truncateMode": "none"
+							},
+							"enterable": false,
+							"footer": {
+								"name": "Footer6"
 							}
 						}
-					],
-					"fontSize": 12,
-					"stroke": "#334E68",
-					"fill": "#FFFFFF",
-					"method": "ObjectMethods/Demo_Queue_select.4dm",
-					"events": [
-						"onSelectionChange"
-					],
-					"currentItemSource": "Form.currentJob"
+					]
 				},
 				"lblLog": {
 					"type": "text",
