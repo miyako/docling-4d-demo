@@ -23,7 +23,6 @@ Form.textLayer:=False
 Form.pages:=""
 Form.chunker:="hierarchical"
 Form.maxTokens:="256"
-Form.tab:=1
 
 Form.busy:=False
 Form.jobId:=""
