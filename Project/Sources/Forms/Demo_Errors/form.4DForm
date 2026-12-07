@@ -82,6 +82,15 @@
 					"resizingMode": "legacy",
 					"selectionMode": "single",
 					"scrollbarVertical": "automatic",
+					"fontSize": 12,
+					"stroke": "#334E68",
+					"fill": "#FFFFFF",
+					"method": "ObjectMethods/Demo_Errors_select.4dm",
+					"events": [
+						"onSelectionChange",
+						"onClick"
+					],
+					"currentItemSource": "Form.currentCase",
 					"columns": [
 						{
 							"name": "caseTitle",
@@ -93,7 +102,11 @@
 								"name": "caseTitleHeader",
 								"text": ":xliff:Col_Case",
 								"truncateMode": "none"
-							}
+							},
+							"footer": {
+								"name": "Footer1"
+							},
+							"enterable": false
 						},
 						{
 							"name": "caseCode",
@@ -105,18 +118,13 @@
 								"name": "caseCodeHeader",
 								"text": ":xliff:Col_Expected",
 								"truncateMode": "none"
-							}
+							},
+							"footer": {
+								"name": "Footer2"
+							},
+							"enterable": false
 						}
-					],
-					"fontSize": 12,
-					"stroke": "#334E68",
-					"fill": "#FFFFFF",
-					"method": "ObjectMethods/Demo_Errors_select.4dm",
-					"events": [
-						"onSelectionChange",
-						"onClick"
-					],
-					"currentItemSource": "Form.currentCase"
+					]
 				},
 				"outDetail": {
 					"type": "input",
@@ -172,5 +180,12 @@
 			}
 		}
 	],
-	"method": "method.4dm"
+	"method": "method.4dm",
+	"editor": {
+		"activeView": "View 1",
+		"defaultView": "View 1",
+		"views": {
+			"View 1": {}
+		}
+	}
 }

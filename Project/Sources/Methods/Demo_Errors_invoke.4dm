@@ -1,10 +1,11 @@
+//%attributes = {}
 // Demo_Errors_invoke -- run one documented failure and return its envelope.
 //
 // Deliberately Form-free: the Errors form and Demo_SelfTest both call this, so
 // the nine cases that a reader sees in the window are the nine cases the
 // acceptance run checks.
 
-#DECLARE($docling : cs.docling.Docling; $caseId : Text) -> $result : Object
+#DECLARE($docling : cs.docling.Docling; $caseId : Text)->$result : Object
 
 var $samples; $scratch : 4D.Folder
 var $job; $entry : Object
@@ -31,7 +32,7 @@ Case of
 	: ($caseId="destination")
 		$result:=$docling.convertFile($samples.file("report_en.pdf"); \
 			New object("to"; "md"; "output"; "file"; \
-				"destination"; $samples.folder("nowhere").file("out.md")))
+			"destination"; $samples.folder("nowhere").file("out.md")))
 	: ($caseId="video")
 		// The extension is checked by the engine, so the file has to exist.
 		$scratch:=Folder(Temporary folder; fk platform path).folder("docling-demo-errors")
@@ -51,7 +52,7 @@ Case of
 			$result:=$job
 		Else 
 			$docling.cancel(String($job.jobId))
-			For ($tries; 1; 400)
+			For ($tries; 1; 4)
 				$entry:=Null
 				For each ($entry; $docling.jobs())
 					If (String($entry.jobId)=String($job.jobId))
@@ -63,14 +64,14 @@ Case of
 				If ($settled=True)
 					$tries:=401
 				Else 
-					DELAY PROCESS(Current process; 5)
+					DELAY PROCESS(Current process; 0)
 				End if 
 			End for 
-			$result:=New object( \
+			$result:=New object(\
 				"ok"; False; \
 				"job"; $entry; \
-				"error"; New object( \
-					"code"; ($entry=Null) ? "cancelled" : String($entry.status); \
-					"message"; "cancel() on job "+String($job.jobId)))
+				"error"; New object(\
+				"code"; ($entry=Null) ? "cancelled" : String($entry.status); \
+				"message"; "cancel() on job "+String($job.jobId)))
 		End if 
 End case 
